@@ -11,9 +11,6 @@ class UserInfo extends Model
         'age', 'height', 'weight'
     ];
 
-    protected $guarded = [
-        'created_at', 'updated_at', 'deleted_at', 'user_id'
-    ];
 
     public function user() : BelongsTo
     {

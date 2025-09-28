@@ -17,9 +17,9 @@ return new class extends Migration {
                 ->references('id')
                 ->on('users')
                 ->onDelete('cascade');
-            $table->unsignedSmallInteger('age');
-            $table->unsignedSmallInteger('height');
-            $table->unsignedSmallInteger('weight');
+            $table->unsignedTinyInteger('age');
+            $table->unsignedTinyInteger('height');
+            $table->unsignedTinyInteger('weight');
             // TODO: сделать другие поля позже в новой миграции
             $table->timestamps();
         });
