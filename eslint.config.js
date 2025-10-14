@@ -1,19 +1,47 @@
-import prettier from 'eslint-config-prettier/flat';
+import js from '@eslint/js';
+import prettier from 'eslint-config-prettier';
 import vue from 'eslint-plugin-vue';
 
-import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript';
-
-export default defineConfigWithVueTs(
-    vue.configs['flat/essential'],
-    vueTsConfigs.recommended,
+export default [
+    js.configs.recommended,
+    ...vue.configs['flat/essential'],
     {
-        ignores: ['vendor', 'node_modules', 'public', 'bootstrap/ssr', 'tailwind.config.js', 'resources/js/components/ui/*'],
-    },
-    {
+        files: ['**/*.{js,vue}'],
+        languageOptions: {
+            ecmaVersion: 'latest',
+            sourceType: 'module',
+            globals: {
+                defineProps: 'readonly',
+                defineEmits: 'readonly',
+                defineExpose: 'readonly',
+                withDefaults: 'readonly',
+                $ref: 'readonly',
+                $computed: 'readonly',
+                $shallowRef: 'readonly',
+                $customRef: 'readonly',
+                $toRef: 'readonly',
+            },
+        },
         rules: {
             'vue/multi-word-component-names': 'off',
-            '@typescript-eslint/no-explicit-any': 'off',
+            'no-undef': 'off', // Vue compiler macros
+            'no-unused-vars': ['error', { 
+                argsIgnorePattern: '^_',
+                varsIgnorePattern: '^_' 
+            }],
         },
     },
+    {
+        ignores: [
+            'vendor/**',
+            'node_modules/**',
+            'public/**',
+            'bootstrap/ssr/**',
+            'tailwind.config.js',
+            'resources/js/components/ui/**',
+            'storage/**',
+            'tests/**',
+        ],
+    },
     prettier,
-);
+];

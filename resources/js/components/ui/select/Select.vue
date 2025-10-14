@@ -1,6 +1,6 @@
 <script setup>
 import {
-  Select,
+  SelectRoot,
   useForwardPropsEmits,
 } from 'reka-ui'
 import { computed } from 'vue'
@@ -55,7 +55,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <Select v-bind="forwarded">
+  <SelectRoot v-bind="forwarded">
     <slot />
-  </Select>
+  </SelectRoot>
 </template>

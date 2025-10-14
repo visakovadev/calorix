@@ -16,12 +16,14 @@ const props = defineProps({
   }
 })
 
+const emits = defineEmits(['update:modelValue'])
+
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
   return delegated
 })
 
-const forwarded = useForwardPropsEmits(delegatedProps, {})
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
