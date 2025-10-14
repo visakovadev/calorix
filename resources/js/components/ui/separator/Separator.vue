@@ -1,14 +1,22 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { reactiveOmit } from '@vueuse/core'
-import { Separator, type SeparatorProps } from 'reka-ui'
+import { Separator } from 'reka-ui'
 
-const props = withDefaults(defineProps<
-  SeparatorProps & { class?: HTMLAttributes['class'] }
->(), {
-  orientation: 'horizontal',
-  decorative: true,
+const props = defineProps({
+  orientation: {
+    type: String,
+    default: 'horizontal',
+    validator: (value) => ['horizontal', 'vertical'].includes(value)
+  },
+  decorative: {
+    type: Boolean,
+    default: true
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
 })
 
 const delegatedProps = reactiveOmit(props, 'class')
@@ -26,3 +34,5 @@ const delegatedProps = reactiveOmit(props, 'class')
     "
   />
 </template>
+
+

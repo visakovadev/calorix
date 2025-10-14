@@ -1,21 +1,60 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import {
   DropdownMenuContent,
-  type DropdownMenuContentEmits,
-  type DropdownMenuContentProps,
   DropdownMenuPortal,
   useForwardPropsEmits,
 } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { computed } from 'vue'
 
-const props = withDefaults(
-  defineProps<DropdownMenuContentProps & { class?: HTMLAttributes['class'] }>(),
-  {
-    sideOffset: 4,
+const props = defineProps({
+  side: {
+    type: String,
+    default: 'bottom'
   },
-)
-const emits = defineEmits<DropdownMenuContentEmits>()
+  sideOffset: {
+    type: Number,
+    default: 4
+  },
+  align: {
+    type: String,
+    default: 'center'
+  },
+  alignOffset: {
+    type: Number,
+    default: 0
+  },
+  avoidCollisions: {
+    type: Boolean,
+    default: true
+  },
+  collisionBoundary: {
+    type: [Array, Object],
+    default: () => []
+  },
+  collisionPadding: {
+    type: [Number, Object],
+    default: 0
+  },
+  arrowPadding: {
+    type: Number,
+    default: 0
+  },
+  sticky: {
+    type: String,
+    default: 'partial'
+  },
+  hideWhenDetached: {
+    type: Boolean,
+    default: false
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
+
+const emits = defineEmits(['escapeKeyDown', 'pointerDownOutside', 'focusOutside', 'interactOutside', 'openAutoFocus', 'closeAutoFocus'])
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
@@ -37,3 +76,5 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     </DropdownMenuContent>
   </DropdownMenuPortal>
 </template>
+
+

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import {
     Breadcrumb,
     BreadcrumbItem,
@@ -9,14 +9,12 @@ import {
 } from '@/components/ui/breadcrumb';
 import { Link } from '@inertiajs/vue3';
 
-interface BreadcrumbItemType {
-    title: string;
-    href?: string;
-}
-
-defineProps<{
-    breadcrumbs: BreadcrumbItemType[];
-}>();
+defineProps({
+    breadcrumbs: {
+        type: Array,
+        default: () => []
+    }
+});
 </script>
 
 <template>
@@ -24,18 +22,14 @@ defineProps<{
         <BreadcrumbList>
             <template v-for="(item, index) in breadcrumbs" :key="index">
                 <BreadcrumbItem>
-                    <template v-if="index === breadcrumbs.length - 1">
-                        <BreadcrumbPage>{{ item.title }}</BreadcrumbPage>
-                    </template>
-                    <template v-else>
-                        <BreadcrumbLink as-child>
-                            <Link :href="item.href ?? '#'">{{
-                                item.title
-                            }}</Link>
-                        </BreadcrumbLink>
-                    </template>
+                    <BreadcrumbLink v-if="item.href" :as="Link" :href="item.href">
+                        {{ item.title }}
+                    </BreadcrumbLink>
+                    <BreadcrumbPage v-else>
+                        {{ item.title }}
+                    </BreadcrumbPage>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator v-if="index !== breadcrumbs.length - 1" />
+                <BreadcrumbSeparator v-if="index < breadcrumbs.length - 1" />
             </template>
         </BreadcrumbList>
     </Breadcrumb>

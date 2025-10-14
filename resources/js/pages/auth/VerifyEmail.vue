@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import EmailVerificationNotificationController from '@/actions/App/Http/Controllers/Auth/EmailVerificationNotificationController';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
@@ -7,9 +7,12 @@ import { logout } from '@/routes';
 import { Form, Head } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
 
-defineProps<{
-    status?: string;
-}>();
+defineProps({
+    status: {
+        type: String,
+        default: ''
+    }
+});
 </script>
 
 <template>
@@ -47,3 +50,5 @@ defineProps<{
         </Form>
     </AuthLayout>
 </template>
+
+

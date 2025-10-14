@@ -1,15 +1,14 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue';
-
+﻿<script setup>
 defineOptions({
     inheritAttrs: false,
 });
 
-interface Props {
-    className?: HTMLAttributes['class'];
-}
-
-defineProps<Props>();
+defineProps({
+    className: {
+        type: String,
+        default: ''
+    }
+});
 </script>
 
 <template>
@@ -27,3 +26,5 @@ defineProps<Props>();
         />
     </svg>
 </template>
+
+

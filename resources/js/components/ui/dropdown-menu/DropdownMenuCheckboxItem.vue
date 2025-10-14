@@ -1,17 +1,33 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { Check } from 'lucide-vue-next'
 import {
   DropdownMenuCheckboxItem,
-  type DropdownMenuCheckboxItemEmits,
-  type DropdownMenuCheckboxItemProps,
   DropdownMenuItemIndicator,
   useForwardPropsEmits,
 } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { computed } from 'vue'
 
-const props = defineProps<DropdownMenuCheckboxItemProps & { class?: HTMLAttributes['class'] }>()
-const emits = defineEmits<DropdownMenuCheckboxItemEmits>()
+const props = defineProps({
+  checked: {
+    type: [Boolean, String],
+    default: undefined
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  textValue: {
+    type: String,
+    default: undefined
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
+
+const emits = defineEmits(['select', 'update:checked'])
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
@@ -39,3 +55,5 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <slot />
   </DropdownMenuCheckboxItem>
 </template>
+
+

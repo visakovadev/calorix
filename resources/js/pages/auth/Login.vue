@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
 import InputError from '@/components/InputError.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -12,10 +12,16 @@ import { request } from '@/routes/password';
 import { Form, Head } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
 
-defineProps<{
-    status?: string;
-    canResetPassword: boolean;
-}>();
+defineProps({
+    status: {
+        type: String,
+        default: ''
+    },
+    canResetPassword: {
+        type: Boolean,
+        required: true
+    }
+});
 </script>
 
 <template>
@@ -107,3 +113,5 @@ defineProps<{
         </Form>
     </AuthBase>
 </template>
+
+

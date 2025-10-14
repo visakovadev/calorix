@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import type { PrimitiveProps } from "reka-ui"
 import { Minus } from "lucide-vue-next"
 import { Primitive, useForwardProps } from "reka-ui"
@@ -17,3 +17,5 @@ const forwardedProps = useForwardProps(props)
     </slot>
   </Primitive>
 </template>
+
+

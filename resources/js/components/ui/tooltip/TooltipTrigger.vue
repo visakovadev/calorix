@@ -1,7 +1,12 @@
-<script setup lang="ts">
-import { TooltipTrigger, type TooltipTriggerProps } from 'reka-ui'
+﻿<script setup>
+import { TooltipTrigger } from 'reka-ui'
 
-const props = defineProps<TooltipTriggerProps>()
+const props = defineProps({
+  asChild: {
+    type: Boolean,
+    default: false
+  }
+})
 </script>
 
 <template>
@@ -12,3 +17,5 @@ const props = defineProps<TooltipTriggerProps>()
     <slot />
   </TooltipTrigger>
 </template>
+
+

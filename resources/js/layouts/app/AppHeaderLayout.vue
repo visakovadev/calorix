@@ -1,15 +1,13 @@
-<script setup lang="ts">
+﻿<script setup>
 import AppContent from '@/components/AppContent.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppShell from '@/components/AppShell.vue';
-import type { BreadcrumbItemType } from '@/types';
 
-interface Props {
-    breadcrumbs?: BreadcrumbItemType[];
-}
-
-withDefaults(defineProps<Props>(), {
-    breadcrumbs: () => [],
+defineProps({
+    breadcrumbs: {
+        type: Array,
+        default: () => []
+    }
 });
 </script>
 
@@ -21,3 +19,5 @@ withDefaults(defineProps<Props>(), {
         </AppContent>
     </AppShell>
 </template>
+
+

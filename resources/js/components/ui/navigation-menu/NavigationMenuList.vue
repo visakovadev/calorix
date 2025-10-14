@@ -1,13 +1,21 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
-import { NavigationMenuList, type NavigationMenuListProps, useForwardProps } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { NavigationMenuList, useForwardProps } from 'reka-ui'
+import { computed } from 'vue'
 
-const props = defineProps<NavigationMenuListProps & { class?: HTMLAttributes['class'] }>()
+const props = defineProps({
+  asChild: {
+    type: Boolean,
+    default: false
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
-
   return delegated
 })
 
@@ -28,3 +36,5 @@ const forwardedProps = useForwardProps(delegatedProps)
     <slot />
   </NavigationMenuList>
 </template>
+
+

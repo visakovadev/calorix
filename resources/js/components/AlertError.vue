@@ -1,15 +1,17 @@
-<script setup lang="ts">
+﻿<script setup>
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle } from 'lucide-vue-next';
 import { computed } from 'vue';
 
-interface Props {
-    errors: string[];
-    title?: string;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-    title: 'Something went wrong.',
+const props = defineProps({
+    errors: {
+        type: Array,
+        required: true
+    },
+    title: {
+        type: String,
+        default: 'Something went wrong.'
+    }
 });
 
 const uniqueErrors = computed(() => Array.from(new Set(props.errors)));
@@ -18,13 +20,13 @@ const uniqueErrors = computed(() => Array.from(new Set(props.errors)));
 <template>
     <Alert variant="destructive">
         <AlertCircle class="size-4" />
-        <AlertTitle>{{ title }}</AlertTitle>
+        <AlertTitle>{{ props.title }}</AlertTitle>
         <AlertDescription>
-            <ul class="list-inside list-disc text-sm">
-                <li v-for="(error, index) in uniqueErrors" :key="index">
-                    {{ error }}
-                </li>
+            <ul class="list-disc list-inside space-y-1">
+                <li v-for="error in uniqueErrors" :key="error">{{ error }}</li>
             </ul>
         </AlertDescription>
     </Alert>
 </template>
+
+

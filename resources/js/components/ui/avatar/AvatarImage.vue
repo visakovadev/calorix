@@ -1,8 +1,20 @@
-<script setup lang="ts">
-import type { AvatarImageProps } from 'reka-ui'
+﻿<script setup>
 import { AvatarImage } from 'reka-ui'
 
-const props = defineProps<AvatarImageProps>()
+const props = defineProps({
+  src: {
+    type: String,
+    default: undefined
+  },
+  alt: {
+    type: String,
+    default: undefined
+  },
+  asChild: {
+    type: Boolean,
+    default: false
+  }
+})
 </script>
 
 <template>
@@ -14,3 +26,5 @@ const props = defineProps<AvatarImageProps>()
     <slot />
   </AvatarImage>
 </template>
+
+

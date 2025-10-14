@@ -1,71 +1,57 @@
-<script setup lang="ts">
-import PasswordResetLinkController from '@/actions/App/Http/Controllers/Auth/PasswordResetLinkController';
-import InputError from '@/components/InputError.vue';
-import TextLink from '@/components/TextLink.vue';
+﻿<script setup>
+import AlertError from '@/components/AlertError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/AuthLayout.vue';
-import { login } from '@/routes';
+import { forgotPassword } from '@/routes/password';
 import { Form, Head } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
 
-defineProps<{
-    status?: string;
-}>();
+const props = defineProps({
+    status: {
+        type: String,
+        default: ''
+    }
+});
 </script>
 
 <template>
     <AuthLayout
         title="Forgot password"
-        description="Enter your email to receive a password reset link"
+        description="Enter your email address and we'll send you a link to reset your password."
     >
         <Head title="Forgot password" />
 
-        <div
-            v-if="status"
-            class="mb-4 text-center text-sm font-medium text-green-600"
+        <Form
+            :action="forgotPassword.url"
+            method="post"
+            class="space-y-6"
+            v-slot="{ data, errors, processing }"
         >
-            {{ status }}
-        </div>
+            <AlertError v-if="errors.email" :errors="[errors.email]" />
 
-        <div class="space-y-6">
-            <Form
-                v-bind="PasswordResetLinkController.store.form()"
-                v-slot="{ errors, processing }"
-            >
-                <div class="grid gap-2">
-                    <Label for="email">Email address</Label>
-                    <Input
-                        id="email"
-                        type="email"
-                        name="email"
-                        autocomplete="off"
-                        autofocus
-                        placeholder="email@example.com"
-                    />
-                    <InputError :message="errors.email" />
-                </div>
-
-                <div class="my-6 flex items-center justify-start">
-                    <Button
-                        class="w-full"
-                        :disabled="processing"
-                        data-test="email-password-reset-link-button"
-                    >
-                        <LoaderCircle
-                            v-if="processing"
-                            class="h-4 w-4 animate-spin"
-                        />
-                        Email password reset link
-                    </Button>
-                </div>
-            </Form>
-
-            <div class="space-x-1 text-center text-sm text-muted-foreground">
-                <span>Or, return to</span>
-                <TextLink :href="login()">log in</TextLink>
+            <div v-if="props.status" class="text-sm text-green-600">
+                {{ props.status }}
             </div>
-        </div>
+
+            <div class="space-y-2">
+                <Label for="email">Email</Label>
+                <Input
+                    id="email"
+                    v-model="data.email"
+                    type="email"
+                    placeholder="Enter your email"
+                    required
+                />
+            </div>
+
+            <Button type="submit" class="w-full" :disabled="processing">
+                <LoaderCircle v-if="processing" class="mr-2 size-4 animate-spin" />
+                Send reset link
+            </Button>
+        </Form>
     </AuthLayout>
 </template>
+
+

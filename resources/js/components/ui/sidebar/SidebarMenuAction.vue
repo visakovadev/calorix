@@ -1,13 +1,24 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
-import { Primitive, type PrimitiveProps } from 'reka-ui'
+import { Primitive } from 'reka-ui'
 
-const props = withDefaults(defineProps<PrimitiveProps & {
-  showOnHover?: boolean
-  class?: HTMLAttributes['class']
-}>(), {
-  as: 'button',
+const props = defineProps({
+  as: {
+    type: String,
+    default: 'button'
+  },
+  asChild: {
+    type: Boolean,
+    default: false
+  },
+  showOnHover: {
+    type: Boolean,
+    default: false
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
 })
 </script>
 
@@ -22,13 +33,15 @@ const props = withDefaults(defineProps<PrimitiveProps & {
       'peer-data-[size=default]/menu-button:top-1.5',
       'peer-data-[size=lg]/menu-button:top-2.5',
       'group-data-[collapsible=icon]:hidden',
-      showOnHover
+      props.showOnHover
         && 'peer-data-[active=true]/menu-button:text-sidebar-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0',
       props.class,
     )"
-    :as="as"
-    :as-child="asChild"
+    :as="props.as"
+    :as-child="props.asChild"
   >
     <slot />
   </Primitive>
 </template>
+
+

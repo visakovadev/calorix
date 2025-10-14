@@ -1,51 +1,38 @@
-<script setup lang="ts">
-import InputError from '@/components/InputError.vue';
+﻿<script setup>
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-    PinInput,
-    PinInputGroup,
-    PinInputSlot,
-} from '@/components/ui/pin-input';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { store } from '@/routes/two-factor/login';
 import { Form, Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
-interface AuthConfigContent {
-    title: string;
-    description: string;
-    toggleText: string;
-}
-
-const authConfigContent = computed<AuthConfigContent>(() => {
-    if (showRecoveryInput.value) {
-        return {
-            title: 'Recovery Code',
-            description:
-                'Please confirm access to your account by entering one of your emergency recovery codes.',
-            toggleText: 'login using an authentication code',
-        };
+const authConfig = {
+    code: {
+        title: 'Two-factor authentication',
+        description: 'Please confirm access to your account by entering the authentication code provided by your authenticator application.',
+        toggleText: 'Use a recovery code'
+    },
+    recovery_code: {
+        title: 'Recovery code authentication',
+        description: 'Please confirm access to your account by entering one of your emergency recovery codes.',
+        toggleText: 'Use an authentication code'
     }
+};
 
-    return {
-        title: 'Authentication Code',
-        description:
-            'Enter the authentication code provided by your authenticator application.',
-        toggleText: 'login using a recovery code',
-    };
+const showRecoveryInput = ref(false);
+
+const authConfigContent = computed(() => {
+    return showRecoveryInput.value ? authConfig.recovery_code : authConfig.code;
 });
 
-const showRecoveryInput = ref<boolean>(false);
-
-const toggleRecoveryMode = (clearErrors: () => void): void => {
+const toggleRecoveryMode = (clearErrors) => {
     showRecoveryInput.value = !showRecoveryInput.value;
     clearErrors();
     code.value = [];
 };
 
-const code = ref<number[]>([]);
-const codeValue = computed<string>(() => code.value.join(''));
+const code = ref([]);
+const codeValue = computed(() => code.value.join(''));
 </script>
 
 <template>
@@ -139,3 +126,5 @@ const codeValue = computed<string>(() => code.value.join(''));
         </div>
     </AuthLayout>
 </template>
+
+

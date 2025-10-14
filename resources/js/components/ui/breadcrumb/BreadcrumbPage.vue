@@ -1,10 +1,12 @@
-<script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 
-const props = defineProps<{
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps({
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 </script>
 
 <template>
@@ -18,3 +20,5 @@ const props = defineProps<{
     <slot />
   </span>
 </template>
+
+

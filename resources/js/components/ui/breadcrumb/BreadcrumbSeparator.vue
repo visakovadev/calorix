@@ -1,11 +1,13 @@
-<script lang="ts" setup>
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { ChevronRight } from 'lucide-vue-next'
 
-const props = defineProps<{
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps({
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 </script>
 
 <template>
@@ -20,3 +22,5 @@ const props = defineProps<{
     </slot>
   </li>
 </template>
+
+

@@ -1,13 +1,21 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
-import { AvatarFallback, type AvatarFallbackProps } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { AvatarFallback } from 'reka-ui'
+import { computed } from 'vue'
 
-const props = defineProps<AvatarFallbackProps & { class?: HTMLAttributes['class'] }>()
+const props = defineProps({
+  delayMs: {
+    type: Number,
+    default: undefined
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
-
   return delegated
 })
 </script>
@@ -21,3 +29,5 @@ const delegatedProps = computed(() => {
     <slot />
   </AvatarFallback>
 </template>
+
+

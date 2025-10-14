@@ -1,13 +1,21 @@
-<script setup lang="ts">
+﻿<script setup>
 import {
   DropdownMenuSub,
-  type DropdownMenuSubEmits,
-  type DropdownMenuSubProps,
   useForwardPropsEmits,
 } from 'reka-ui'
 
-const props = defineProps<DropdownMenuSubProps>()
-const emits = defineEmits<DropdownMenuSubEmits>()
+const props = defineProps({
+  defaultOpen: {
+    type: Boolean,
+    default: false
+  },
+  open: {
+    type: Boolean,
+    default: undefined
+  }
+})
+
+const emits = defineEmits(['update:open'])
 
 const forwarded = useForwardPropsEmits(props, emits)
 </script>
@@ -17,3 +25,5 @@ const forwarded = useForwardPropsEmits(props, emits)
     <slot />
   </DropdownMenuSub>
 </template>
+
+

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import { CollapsibleTrigger, type CollapsibleTriggerProps } from 'reka-ui'
 
 const props = defineProps<CollapsibleTriggerProps>()
@@ -12,3 +12,5 @@ const props = defineProps<CollapsibleTriggerProps>()
     <slot />
   </CollapsibleTrigger>
 </template>
+
+

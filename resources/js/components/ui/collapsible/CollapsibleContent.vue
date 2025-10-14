@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import { CollapsibleContent, type CollapsibleContentProps } from 'reka-ui'
 
 const props = defineProps<CollapsibleContentProps>()
@@ -12,3 +12,5 @@ const props = defineProps<CollapsibleContentProps>()
     <slot />
   </CollapsibleContent>
 </template>
+
+

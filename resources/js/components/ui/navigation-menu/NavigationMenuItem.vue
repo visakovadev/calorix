@@ -1,20 +1,34 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { reactiveOmit } from '@vueuse/core'
-import { NavigationMenuItem, type NavigationMenuItemProps } from 'reka-ui'
+import {
+  NavigationMenuItem,
+  useForwardProps,
+} from 'reka-ui'
 
-const props = defineProps<NavigationMenuItemProps & { class?: HTMLAttributes['class'] }>()
+const props = defineProps({
+  value: {
+    type: String,
+    default: undefined
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const delegatedProps = reactiveOmit(props, 'class')
+const forwardedProps = useForwardProps(delegatedProps)
 </script>
 
 <template>
   <NavigationMenuItem
     data-slot="navigation-menu-item"
-    v-bind="delegatedProps"
-    :class="cn('relative', props.class)"
+    v-bind="forwardedProps"
+    :class="cn('', props.class)"
   >
     <slot />
   </NavigationMenuItem>
 </template>
+
+

@@ -1,7 +1,12 @@
-<script setup lang="ts">
-import { DialogClose, type DialogCloseProps } from 'reka-ui'
+﻿<script setup>
+import { DialogClose } from 'reka-ui'
 
-const props = defineProps<DialogCloseProps>()
+const props = defineProps({
+  asChild: {
+    type: Boolean,
+    default: false
+  }
+})
 </script>
 
 <template>
@@ -12,3 +17,5 @@ const props = defineProps<DialogCloseProps>()
     <slot />
   </DialogClose>
 </template>
+
+

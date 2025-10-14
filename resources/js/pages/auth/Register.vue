@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import RegisteredUserController from '@/actions/App/Http/Controllers/Auth/RegisteredUserController';
 import InputError from '@/components/InputError.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -109,3 +109,4 @@ import { LoaderCircle } from 'lucide-vue-next';
         </Form>
     </AuthBase>
 </template>
+

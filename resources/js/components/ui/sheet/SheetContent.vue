@@ -1,31 +1,44 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { reactiveOmit } from '@vueuse/core'
 import { X } from 'lucide-vue-next'
 import {
   DialogClose,
   DialogContent,
-  type DialogContentEmits,
-  type DialogContentProps,
   DialogPortal,
   useForwardPropsEmits,
 } from 'reka-ui'
 import SheetOverlay from './SheetOverlay.vue'
 
-interface SheetContentProps extends DialogContentProps {
-  class?: HTMLAttributes['class']
-  side?: 'top' | 'right' | 'bottom' | 'left'
-}
-
 defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<SheetContentProps>(), {
-  side: 'right',
+const props = defineProps({
+  forceMount: {
+    type: Boolean,
+    default: undefined
+  },
+  trapFocus: {
+    type: Boolean,
+    default: undefined
+  },
+  disableOutsidePointerEvents: {
+    type: Boolean,
+    default: undefined
+  },
+  class: {
+    type: String,
+    default: undefined
+  },
+  side: {
+    type: String,
+    default: 'right',
+    validator: (value) => ['top', 'right', 'bottom', 'left'].includes(value)
+  }
 })
-const emits = defineEmits<DialogContentEmits>()
+
+const emits = defineEmits(['escapeKeyDown', 'pointerDownOutside', 'focusOutside', 'interactOutside', 'openAutoFocus', 'closeAutoFocus'])
 
 const delegatedProps = reactiveOmit(props, 'class', 'side')
 
@@ -61,3 +74,5 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     </DialogContent>
   </DialogPortal>
 </template>
+
+

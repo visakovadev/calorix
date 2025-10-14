@@ -1,15 +1,30 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { reactiveOmit } from '@vueuse/core'
 import { ChevronRight } from 'lucide-vue-next'
 import {
   DropdownMenuSubTrigger,
-  type DropdownMenuSubTriggerProps,
   useForwardProps,
 } from 'reka-ui'
 
-const props = defineProps<DropdownMenuSubTriggerProps & { class?: HTMLAttributes['class'], inset?: boolean }>()
+const props = defineProps({
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  textValue: {
+    type: String,
+    default: undefined
+  },
+  class: {
+    type: String,
+    default: undefined
+  },
+  inset: {
+    type: Boolean,
+    default: false
+  }
+})
 
 const delegatedProps = reactiveOmit(props, 'class', 'inset')
 const forwardedProps = useForwardProps(delegatedProps)
@@ -28,3 +43,5 @@ const forwardedProps = useForwardProps(delegatedProps)
     <ChevronRight class="ml-auto size-4" />
   </DropdownMenuSubTrigger>
 </template>
+
+

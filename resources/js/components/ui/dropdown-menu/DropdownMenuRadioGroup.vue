@@ -1,13 +1,17 @@
-<script setup lang="ts">
+﻿<script setup>
 import {
   DropdownMenuRadioGroup,
-  type DropdownMenuRadioGroupEmits,
-  type DropdownMenuRadioGroupProps,
   useForwardPropsEmits,
 } from 'reka-ui'
 
-const props = defineProps<DropdownMenuRadioGroupProps>()
-const emits = defineEmits<DropdownMenuRadioGroupEmits>()
+const props = defineProps({
+  modelValue: {
+    type: String,
+    default: undefined
+  }
+})
+
+const emits = defineEmits(['update:modelValue'])
 
 const forwarded = useForwardPropsEmits(props, emits)
 </script>
@@ -20,3 +24,5 @@ const forwarded = useForwardPropsEmits(props, emits)
     <slot />
   </DropdownMenuRadioGroup>
 </template>
+
+

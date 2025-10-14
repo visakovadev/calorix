@@ -1,20 +1,33 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
-import { Primitive, type PrimitiveProps } from 'reka-ui'
-import { type SidebarMenuButtonVariants, sidebarMenuButtonVariants } from '.'
+import { Primitive } from 'reka-ui'
+import { sidebarMenuButtonVariants } from '.'
 
-export interface SidebarMenuButtonProps extends PrimitiveProps {
-  variant?: SidebarMenuButtonVariants['variant']
-  size?: SidebarMenuButtonVariants['size']
-  isActive?: boolean
-  class?: HTMLAttributes['class']
-}
-
-const props = withDefaults(defineProps<SidebarMenuButtonProps>(), {
-  as: 'button',
-  variant: 'default',
-  size: 'default',
+const props = defineProps({
+  as: {
+    type: String,
+    default: 'button'
+  },
+  asChild: {
+    type: Boolean,
+    default: false
+  },
+  variant: {
+    type: String,
+    default: 'default'
+  },
+  size: {
+    type: String,
+    default: 'default'
+  },
+  isActive: {
+    type: Boolean,
+    default: false
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
 })
 </script>
 
@@ -22,13 +35,15 @@ const props = withDefaults(defineProps<SidebarMenuButtonProps>(), {
   <Primitive
     data-slot="sidebar-menu-button"
     data-sidebar="menu-button"
-    :data-size="size"
-    :data-active="isActive"
-    :class="cn(sidebarMenuButtonVariants({ variant, size }), props.class)"
-    :as="as"
-    :as-child="asChild"
+    :data-size="props.size"
+    :data-active="props.isActive"
+    :class="cn(sidebarMenuButtonVariants({ variant: props.variant, size: props.size }), props.class)"
+    :as="props.as"
+    :as-child="props.asChild"
     v-bind="$attrs"
   >
     <slot />
   </Primitive>
 </template>
+
+

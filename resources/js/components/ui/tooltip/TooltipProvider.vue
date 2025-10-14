@@ -1,8 +1,19 @@
-<script setup lang="ts">
-import { TooltipProvider, type TooltipProviderProps } from 'reka-ui'
+﻿<script setup>
+import { TooltipProvider } from 'reka-ui'
 
-const props = withDefaults(defineProps<TooltipProviderProps>(), {
-  delayDuration: 0,
+const props = defineProps({
+  delayDuration: {
+    type: Number,
+    default: 0
+  },
+  skipDelayDuration: {
+    type: Number,
+    default: 300
+  },
+  disableHoverableContent: {
+    type: Boolean,
+    default: false
+  }
 })
 </script>
 
@@ -11,3 +22,5 @@ const props = withDefaults(defineProps<TooltipProviderProps>(), {
     <slot />
   </TooltipProvider>
 </template>
+
+

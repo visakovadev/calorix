@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 </script>
 
@@ -14,3 +14,5 @@ import AppLogoIcon from '@/components/AppLogoIcon.vue';
         >
     </div>
 </template>
+
+

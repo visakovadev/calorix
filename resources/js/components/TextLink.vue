@@ -1,15 +1,24 @@
-<script setup lang="ts">
-import { LinkComponentBaseProps, Method } from '@inertiajs/core';
+﻿<script setup>
 import { Link } from '@inertiajs/vue3';
 
-interface Props {
-    href: LinkComponentBaseProps['href'];
-    tabindex?: number;
-    method?: Method;
-    as?: string;
-}
-
-defineProps<Props>();
+defineProps({
+    href: {
+        type: [String, Object],
+        required: true
+    },
+    tabindex: {
+        type: Number,
+        default: 0
+    },
+    method: {
+        type: String,
+        default: 'get'
+    },
+    as: {
+        type: String,
+        default: 'a'
+    }
+});
 </script>
 
 <template>
@@ -23,3 +32,5 @@ defineProps<Props>();
         <slot />
     </Link>
 </template>
+
+

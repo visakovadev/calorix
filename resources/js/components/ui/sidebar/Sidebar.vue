@@ -1,5 +1,4 @@
-<script setup lang="ts">
-import type { SidebarProps } from '.'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import SheetDescription from '@/components/ui/sheet/SheetDescription.vue'
@@ -11,10 +10,20 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<SidebarProps>(), {
-  side: 'left',
-  variant: 'sidebar',
-  collapsible: 'offcanvas',
+const props = defineProps({
+  side: {
+    type: String,
+    default: 'left'
+  },
+  variant: {
+    type: String,
+    default: 'sidebar'
+  },
+  collapsible: {
+    type: String,
+    default: 'offcanvas'
+  },
+  class: String
 })
 
 const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
@@ -94,3 +103,4 @@ const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
     </div>
   </div>
 </template>
+

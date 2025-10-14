@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { home } from '@/routes';
 import { Link, usePage } from '@inertiajs/vue3';
@@ -7,10 +7,16 @@ const page = usePage();
 const name = page.props.name;
 const quote = page.props.quote;
 
-defineProps<{
-    title?: string;
-    description?: string;
-}>();
+defineProps({
+    title: {
+        type: String,
+        default: ''
+    },
+    description: {
+        type: String,
+        default: ''
+    }
+});
 </script>
 
 <template>
@@ -54,3 +60,5 @@ defineProps<{
         </div>
     </div>
 </template>
+
+

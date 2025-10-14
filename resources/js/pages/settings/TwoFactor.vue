@@ -1,6 +1,5 @@
-<script setup lang="ts">
+﻿<script setup>
 import HeadingSmall from '@/components/HeadingSmall.vue';
-import TwoFactorRecoveryCodes from '@/components/TwoFactorRecoveryCodes.vue';
 import TwoFactorSetupModal from '@/components/TwoFactorSetupModal.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,22 +7,22 @@ import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { disable, enable, show } from '@/routes/two-factor';
-import { BreadcrumbItem } from '@/types';
 import { Form, Head } from '@inertiajs/vue3';
 import { ShieldBan, ShieldCheck } from 'lucide-vue-next';
 import { onUnmounted, ref } from 'vue';
 
-interface Props {
-    requiresConfirmation?: boolean;
-    twoFactorEnabled?: boolean;
-}
-
-withDefaults(defineProps<Props>(), {
-    requiresConfirmation: false,
-    twoFactorEnabled: false,
+defineProps({
+    requiresConfirmation: {
+        type: Boolean,
+        default: false
+    },
+    twoFactorEnabled: {
+        type: Boolean,
+        default: false
+    }
 });
 
-const breadcrumbs: BreadcrumbItem[] = [
+const breadcrumbs = [
     {
         title: 'Two-Factor Authentication',
         href: show.url(),
@@ -31,7 +30,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const { hasSetupData, clearTwoFactorAuthData } = useTwoFactorAuth();
-const showSetupModal = ref<boolean>(false);
+const showSetupModal = ref(false);
 
 onUnmounted(() => {
     clearTwoFactorAuthData();
@@ -119,3 +118,5 @@ onUnmounted(() => {
         </SettingsLayout>
     </AppLayout>
 </template>
+
+

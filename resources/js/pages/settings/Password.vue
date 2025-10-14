@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import PasswordController from '@/actions/App/Http/Controllers/Settings/PasswordController';
 import InputError from '@/components/InputError.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -11,17 +11,16 @@ import HeadingSmall from '@/components/HeadingSmall.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { type BreadcrumbItem } from '@/types';
 
-const breadcrumbItems: BreadcrumbItem[] = [
+const breadcrumbItems = [
     {
         title: 'Password settings',
         href: edit().url,
     },
 ];
 
-const passwordInput = ref<HTMLInputElement | null>(null);
-const currentPasswordInput = ref<HTMLInputElement | null>(null);
+const passwordInput = ref(null);
+const currentPasswordInput = ref(null);
 </script>
 
 <template>
@@ -118,3 +117,5 @@ const currentPasswordInput = ref<HTMLInputElement | null>(null);
         </SettingsLayout>
     </AppLayout>
 </template>
+
+

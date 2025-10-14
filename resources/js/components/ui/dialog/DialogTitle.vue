@@ -1,13 +1,21 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
-import { DialogTitle, type DialogTitleProps, useForwardProps } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { DialogTitle, useForwardProps } from 'reka-ui'
+import { computed } from 'vue'
 
-const props = defineProps<DialogTitleProps & { class?: HTMLAttributes['class'] }>()
+const props = defineProps({
+  asChild: {
+    type: Boolean,
+    default: false
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
-
   return delegated
 })
 
@@ -18,8 +26,10 @@ const forwardedProps = useForwardProps(delegatedProps)
   <DialogTitle
     data-slot="dialog-title"
     v-bind="forwardedProps"
-    :class="cn('text-lg leading-none font-semibold', props.class)"
+    :class="cn('text-lg font-semibold leading-none tracking-tight', props.class)"
   >
     <slot />
   </DialogTitle>
 </template>
+
+

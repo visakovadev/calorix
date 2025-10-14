@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import { computed } from 'vue';
 
 const patternId = computed(
@@ -31,3 +31,5 @@ const patternId = computed(
         ></rect>
     </svg>
 </template>
+
+

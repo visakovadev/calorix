@@ -1,7 +1,12 @@
-<script setup lang="ts">
-import { DialogTrigger, type DialogTriggerProps } from 'reka-ui'
+﻿<script setup>
+import { DialogTrigger } from 'reka-ui'
 
-const props = defineProps<DialogTriggerProps>()
+const props = defineProps({
+  asChild: {
+    type: Boolean,
+    default: false
+  }
+})
 </script>
 
 <template>
@@ -12,3 +17,5 @@ const props = defineProps<DialogTriggerProps>()
     <slot />
   </DialogTrigger>
 </template>
+
+

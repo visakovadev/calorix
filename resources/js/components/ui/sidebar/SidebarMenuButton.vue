@@ -1,19 +1,42 @@
-<script setup lang="ts">
+﻿<script setup>
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { type Component, computed } from 'vue'
-import SidebarMenuButtonChild, { type SidebarMenuButtonProps } from './SidebarMenuButtonChild.vue'
+import { computed } from 'vue'
+import SidebarMenuButtonChild from './SidebarMenuButtonChild.vue'
 import { useSidebar } from './utils'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<SidebarMenuButtonProps & {
-  tooltip?: string | Component
-}>(), {
-  as: 'button',
-  variant: 'default',
-  size: 'default',
+const props = defineProps({
+  as: {
+    type: String,
+    default: 'button'
+  },
+  variant: {
+    type: String,
+    default: 'default'
+  },
+  size: {
+    type: String,
+    default: 'default'
+  },
+  tooltip: {
+    type: [String, Object],
+    default: undefined
+  },
+  asChild: {
+    type: Boolean,
+    default: false
+  },
+  isActive: {
+    type: Boolean,
+    default: false
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
 })
 
 const { isMobile, state } = useSidebar()
@@ -47,3 +70,5 @@ const delegatedProps = computed(() => {
     </TooltipContent>
   </Tooltip>
 </template>
+
+

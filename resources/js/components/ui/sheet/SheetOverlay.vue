@@ -1,13 +1,21 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
-import { DialogOverlay, type DialogOverlayProps } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { DialogOverlay } from 'reka-ui'
+import { computed } from 'vue'
 
-const props = defineProps<DialogOverlayProps & { class?: HTMLAttributes['class'] }>()
+const props = defineProps({
+  forceMount: {
+    type: Boolean,
+    default: undefined
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
-
   return delegated
 })
 </script>
@@ -21,3 +29,5 @@ const delegatedProps = computed(() => {
     <slot />
   </DialogOverlay>
 </template>
+
+

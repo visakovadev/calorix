@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
@@ -12,16 +12,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
-import { type BreadcrumbItem } from '@/types';
 
-interface Props {
-    mustVerifyEmail: boolean;
-    status?: string;
-}
+defineProps({
+    mustVerifyEmail: Boolean,
+    status: String
+});
 
-defineProps<Props>();
-
-const breadcrumbItems: BreadcrumbItem[] = [
+const breadcrumbItems = [
     {
         title: 'Profile settings',
         href: edit().url,
@@ -126,3 +123,5 @@ const user = page.props.auth.user;
         </SettingsLayout>
     </AppLayout>
 </template>
+
+

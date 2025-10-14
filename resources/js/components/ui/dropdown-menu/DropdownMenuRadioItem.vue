@@ -1,18 +1,33 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { Circle } from 'lucide-vue-next'
 import {
   DropdownMenuItemIndicator,
   DropdownMenuRadioItem,
-  type DropdownMenuRadioItemEmits,
-  type DropdownMenuRadioItemProps,
   useForwardPropsEmits,
 } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { computed } from 'vue'
 
-const props = defineProps<DropdownMenuRadioItemProps & { class?: HTMLAttributes['class'] }>()
+const props = defineProps({
+  value: {
+    type: String,
+    required: true
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  textValue: {
+    type: String,
+    default: undefined
+  },
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
-const emits = defineEmits<DropdownMenuRadioItemEmits>()
+const emits = defineEmits(['select'])
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
@@ -40,3 +55,5 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <slot />
   </DropdownMenuRadioItem>
 </template>
+
+

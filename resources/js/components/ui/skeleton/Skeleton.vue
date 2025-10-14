@@ -1,12 +1,12 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 
-interface SkeletonProps {
-  class?: HTMLAttributes['class']
-}
-
-const props = defineProps<SkeletonProps>()
+const props = defineProps({
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 </script>
 
 <template>
@@ -15,3 +15,5 @@ const props = defineProps<SkeletonProps>()
     :class="cn('animate-pulse rounded-md bg-primary/10', props.class)"
   />
 </template>
+
+

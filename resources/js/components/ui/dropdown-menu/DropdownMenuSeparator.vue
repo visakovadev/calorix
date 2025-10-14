@@ -1,14 +1,16 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import {
   DropdownMenuSeparator,
-  type DropdownMenuSeparatorProps,
 } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { computed } from 'vue'
 
-const props = defineProps<DropdownMenuSeparatorProps & {
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps({
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
@@ -24,3 +26,5 @@ const delegatedProps = computed(() => {
     :class="cn('bg-border -mx-1 my-1 h-px', props.class)"
   />
 </template>
+
+

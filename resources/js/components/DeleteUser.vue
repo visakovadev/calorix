@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import { Form } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -9,7 +9,6 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
-    DialogClose,
     DialogContent,
     DialogDescription,
     DialogFooter,
@@ -20,7 +19,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-const passwordInput = ref<InstanceType<typeof Input> | null>(null);
+const passwordInput = ref(null);
 </script>
 
 <template>
@@ -113,3 +112,5 @@ const passwordInput = ref<InstanceType<typeof Input> | null>(null);
         </div>
     </div>
 </template>
+
+

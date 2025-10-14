@@ -1,11 +1,13 @@
-<script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+﻿<script setup>
 import { cn } from '@/lib/utils'
 import { useSidebar } from './utils'
 
-const props = defineProps<{
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps({
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const { toggleSidebar } = useSidebar()
 </script>
@@ -31,3 +33,5 @@ const { toggleSidebar } = useSidebar()
     <slot />
   </button>
 </template>
+
+

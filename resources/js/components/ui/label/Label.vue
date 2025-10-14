@@ -1,13 +1,17 @@
-<script setup lang="ts">
+﻿<script setup>
 import { cn } from '@/lib/utils'
-import { Label, type LabelProps } from 'reka-ui'
-import { computed, type HTMLAttributes } from 'vue'
+import { Label } from 'reka-ui'
+import { computed } from 'vue'
 
-const props = defineProps<LabelProps & { class?: HTMLAttributes['class'] }>()
+const props = defineProps({
+  class: {
+    type: String,
+    default: undefined
+  }
+})
 
 const delegatedProps = computed(() => {
   const { class: _, ...delegated } = props
-
   return delegated
 })
 </script>
@@ -26,3 +30,5 @@ const delegatedProps = computed(() => {
     <slot />
   </Label>
 </template>
+
+

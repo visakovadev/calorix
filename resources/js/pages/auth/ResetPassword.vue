@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import NewPasswordController from '@/actions/App/Http/Controllers/Auth/NewPasswordController';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
@@ -9,10 +9,16 @@ import { Form, Head } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
 import { ref } from 'vue';
 
-const props = defineProps<{
-    token: string;
-    email: string;
-}>();
+const props = defineProps({
+    token: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true
+    }
+});
 
 const inputEmail = ref(props.email);
 </script>
@@ -90,3 +96,5 @@ const inputEmail = ref(props.email);
         </Form>
     </AuthLayout>
 </template>
+
+

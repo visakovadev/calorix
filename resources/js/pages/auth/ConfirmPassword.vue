@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -54,3 +54,5 @@ import { LoaderCircle } from 'lucide-vue-next';
         </Form>
     </AuthLayout>
 </template>
+
+

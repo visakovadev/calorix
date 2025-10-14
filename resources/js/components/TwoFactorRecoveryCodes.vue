@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup>
 import AlertError from '@/components/AlertError.vue';
 import { Button } from '@/components/ui/button';
 import {
@@ -121,3 +121,5 @@ onMounted(async () => {
         </CardContent>
     </Card>
 </template>
+
+
