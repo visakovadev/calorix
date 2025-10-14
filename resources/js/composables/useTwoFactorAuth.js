@@ -1,7 +1,7 @@
 import { qrCode, recoveryCodes, secretKey } from '@/routes/two-factor';
 import { computed, ref } from 'vue';
 
-const fetchJson = async <T>(url: string): Promise<T> => {
+const fetchJson = async (url) => {
     const response = await fetch(url, {
         headers: { Accept: 'application/json' },
     });
@@ -13,22 +13,19 @@ const fetchJson = async <T>(url: string): Promise<T> => {
     return response.json();
 };
 
-const errors = ref<string[]>([]);
-const manualSetupKey = ref<string | null>(null);
-const qrCodeSvg = ref<string | null>(null);
-const recoveryCodesList = ref<string[]>([]);
+const errors = ref([]);
+const manualSetupKey = ref(null);
+const qrCodeSvg = ref(null);
+const recoveryCodesList = ref([]);
 
-const hasSetupData = computed<boolean>(
-    () => qrCodeSvg.value !== null && manualSetupKey.value !== null,
+const hasSetupData = computed(() => 
+    qrCodeSvg.value !== null && manualSetupKey.value !== null
 );
 
 export const useTwoFactorAuth = () => {
-    const fetchQrCode = async (): Promise<void> => {
+    const fetchQrCode = async () => {
         try {
-            const { svg } = await fetchJson<{ svg: string; url: string }>(
-                qrCode.url(),
-            );
-
+            const { svg } = await fetchJson(qrCode.url());
             qrCodeSvg.value = svg;
         } catch {
             errors.value.push('Failed to fetch QR code');
@@ -36,12 +33,9 @@ export const useTwoFactorAuth = () => {
         }
     };
 
-    const fetchSetupKey = async (): Promise<void> => {
+    const fetchSetupKey = async () => {
         try {
-            const { secretKey: key } = await fetchJson<{ secretKey: string }>(
-                secretKey.url(),
-            );
-
+            const { secretKey: key } = await fetchJson(secretKey.url());
             manualSetupKey.value = key;
         } catch {
             errors.value.push('Failed to fetch a setup key');
@@ -49,37 +43,33 @@ export const useTwoFactorAuth = () => {
         }
     };
 
-    const clearSetupData = (): void => {
-        manualSetupKey.value = null;
+    const clearSetupData = () => {
         qrCodeSvg.value = null;
-        clearErrors();
-    };
-
-    const clearErrors = (): void => {
-        errors.value = [];
-    };
-
-    const clearTwoFactorAuthData = (): void => {
-        clearSetupData();
-        clearErrors();
+        manualSetupKey.value = null;
         recoveryCodesList.value = [];
     };
 
-    const fetchRecoveryCodes = async (): Promise<void> => {
+    const clearErrors = () => {
+        errors.value = [];
+    };
+
+    const clearTwoFactorAuthData = () => {
+        clearSetupData();
+        clearErrors();
+    };
+
+    const fetchRecoveryCodes = async () => {
         try {
             clearErrors();
-            recoveryCodesList.value = await fetchJson<string[]>(
-                recoveryCodes.url(),
-            );
+            const codes = await fetchJson(recoveryCodes.url());
+            recoveryCodesList.value = codes;
         } catch {
             errors.value.push('Failed to fetch recovery codes');
-            recoveryCodesList.value = [];
         }
     };
 
-    const fetchSetupData = async (): Promise<void> => {
+    const fetchSetupData = async () => {
         try {
-            clearErrors();
             await Promise.all([fetchQrCode(), fetchSetupKey()]);
         } catch {
             qrCodeSvg.value = null;

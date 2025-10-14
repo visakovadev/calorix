@@ -1,28 +1,28 @@
 import { onMounted, ref } from 'vue';
 
-type Appearance = 'light' | 'dark' | 'system';
+const allowedAppearances = ['light', 'dark', 'system'];
 
-export function updateTheme(value: Appearance) {
+export function updateTheme(value) {
     if (typeof window === 'undefined') {
         return;
     }
 
     if (value === 'system') {
         const mediaQueryList = window.matchMedia(
-            '(prefers-color-scheme: dark)',
+            '(prefers-color-scheme: dark)'
         );
         const systemTheme = mediaQueryList.matches ? 'dark' : 'light';
 
         document.documentElement.classList.toggle(
             'dark',
-            systemTheme === 'dark',
+            systemTheme === 'dark'
         );
     } else {
         document.documentElement.classList.toggle('dark', value === 'dark');
     }
 }
 
-const setCookie = (name: string, value: string, days = 365) => {
+const setCookie = (name, value, days = 365) => {
     if (typeof document === 'undefined') {
         return;
     }
@@ -45,7 +45,8 @@ const getStoredAppearance = () => {
         return null;
     }
 
-    return localStorage.getItem('appearance') as Appearance | null;
+    const value = localStorage.getItem('appearance');
+    return allowedAppearances.includes(value) ? value : null;
 };
 
 const handleSystemThemeChange = () => {
@@ -59,34 +60,27 @@ export function initializeTheme() {
         return;
     }
 
-    // Initialize theme from saved preference or default to system...
     const savedAppearance = getStoredAppearance();
     updateTheme(savedAppearance || 'system');
 
-    // Set up system theme change listener...
-    mediaQuery()?.addEventListener('change', handleSystemThemeChange);
+    const mq = mediaQuery();
+    if (mq) mq.addEventListener('change', handleSystemThemeChange);
 }
 
-const appearance = ref<Appearance>('system');
+const appearance = ref('system');
 
 export function useAppearance() {
     onMounted(() => {
-        const savedAppearance = localStorage.getItem(
-            'appearance',
-        ) as Appearance | null;
-
-        if (savedAppearance) {
+        const savedAppearance = localStorage.getItem('appearance');
+        if (allowedAppearances.includes(savedAppearance)) {
             appearance.value = savedAppearance;
         }
     });
 
-    function updateAppearance(value: Appearance) {
+    function updateAppearance(value) {
         appearance.value = value;
 
-        // Store in localStorage for client-side persistence...
         localStorage.setItem('appearance', value);
-
-        // Store in cookie for SSR...
         setCookie('appearance', value);
 
         updateTheme(value);

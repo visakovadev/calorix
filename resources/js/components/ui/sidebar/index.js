@@ -1,13 +1,12 @@
-import type { VariantProps } from 'class-variance-authority'
-import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
 
-export interface SidebarProps {
-  side?: 'left' | 'right'
-  variant?: 'sidebar' | 'floating' | 'inset'
-  collapsible?: 'offcanvas' | 'icon' | 'none'
-  class?: HTMLAttributes['class']
-}
+/**
+ * @typedef {Object} SidebarProps
+ * @property {'left' | 'right'} [side]
+ * @property {'sidebar' | 'floating' | 'inset'} [variant]
+ * @property {'offcanvas' | 'icon' | 'none'} [collapsible]
+ * @property {string} [class]
+ */
 
 export { default as Sidebar } from './Sidebar.vue'
 export { default as SidebarContent } from './SidebarContent.vue'
@@ -57,4 +56,8 @@ export const sidebarMenuButtonVariants = cva(
   },
 )
 
-export type SidebarMenuButtonVariants = VariantProps<typeof sidebarMenuButtonVariants>
+/**
+ * @typedef {Object} SidebarMenuButtonVariants
+ * @property {'default' | 'outline'} [variant]
+ * @property {'default' | 'sm' | 'lg'} [size]
+ */
