@@ -1,17 +1,16 @@
 ﻿<script setup>
+import { ref, onUnmounted } from 'vue';
 import HeadingSmall from '@/components/HeadingSmall.vue';
 import TwoFactorSetupModal from '@/components/TwoFactorSetupModal.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
+import { ShieldBan, ShieldCheck } from 'lucide-vue-next';
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
-import { disable, enable, show } from '@/routes/two-factor';
-import { Form, Head } from '@inertiajs/vue3';
-import { ShieldBan, ShieldCheck } from 'lucide-vue-next';
-import { onUnmounted, ref } from 'vue';
+import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
+import TwoFactorRecoveryCodes from '@/components/TwoFactorRecoveryCodes.vue';
 
-defineProps({
+const props = defineProps({
     requiresConfirmation: {
         type: Boolean,
         default: false
@@ -25,21 +24,58 @@ defineProps({
 const breadcrumbs = [
     {
         title: 'Two-Factor Authentication',
-        href: show.url(),
+        href: '/two-factor/show',
     },
 ];
 
 const { hasSetupData, clearTwoFactorAuthData } = useTwoFactorAuth();
 const showSetupModal = ref(false);
+const processingEnable = ref(false);
+const processingDisable = ref(false);
 
 onUnmounted(() => {
     clearTwoFactorAuthData();
 });
+
+async function handleEnable2FA() {
+    processingEnable.value = true;
+    try {
+        const resp = await fetch('/two-factor/enable', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+            },
+        });
+        if (resp.ok) {
+            showSetupModal.value = true;
+        }
+    } finally {
+        processingEnable.value = false;
+    }
+}
+
+async function handleDisable2FA() {
+    processingDisable.value = true;
+    try {
+        const resp = await fetch('/two-factor/disable', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+            },
+        });
+        if (resp.ok) {
+            window.location.reload();
+        }
+    } finally {
+        processingDisable.value = false;
+    }
+}
 </script>
 
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
-        <Head title="Two-Factor Authentication" />
         <SettingsLayout>
             <div class="space-y-6">
                 <HeadingSmall
@@ -48,7 +84,7 @@ onUnmounted(() => {
                 />
 
                 <div
-                    v-if="!twoFactorEnabled"
+                    v-if="!props.twoFactorEnabled"
                     class="flex flex-col items-start justify-start space-y-4"
                 >
                     <Badge variant="destructive">Disabled</Badge>
@@ -67,16 +103,13 @@ onUnmounted(() => {
                         >
                             <ShieldCheck />Continue Setup
                         </Button>
-                        <Form
+                        <Button
                             v-else
-                            v-bind="enable.form()"
-                            @success="showSetupModal = true"
-                            #default="{ processing }"
+                            @click="handleEnable2FA"
+                            :disabled="processingEnable"
                         >
-                            <Button type="submit" :disabled="processing">
-                                <ShieldCheck />Enable 2FA</Button
-                            ></Form
-                        >
+                            <ShieldCheck />Enable 2FA
+                        </Button>
                     </div>
                 </div>
 
@@ -96,27 +129,24 @@ onUnmounted(() => {
                     <TwoFactorRecoveryCodes />
 
                     <div class="relative inline">
-                        <Form v-bind="disable.form()" #default="{ processing }">
-                            <Button
-                                variant="destructive"
-                                type="submit"
-                                :disabled="processing"
-                            >
-                                <ShieldBan />
-                                Disable 2FA
-                            </Button>
-                        </Form>
+                        <Button
+                            variant="destructive"
+                            type="button"
+                            @click="handleDisable2FA"
+                            :disabled="processingDisable"
+                        >
+                            <ShieldBan />
+                            Disable 2FA
+                        </Button>
                     </div>
                 </div>
 
                 <TwoFactorSetupModal
                     v-model:isOpen="showSetupModal"
-                    :requiresConfirmation="requiresConfirmation"
-                    :twoFactorEnabled="twoFactorEnabled"
+                    :requiresConfirmation="props.requiresConfirmation"
+                    :twoFactorEnabled="props.twoFactorEnabled"
                 />
             </div>
         </SettingsLayout>
     </AppLayout>
 </template>
-
-

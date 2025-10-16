@@ -7,7 +7,6 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { Link } from '@inertiajs/vue3';
 
 defineProps({
     breadcrumbs: {
@@ -22,9 +21,10 @@ defineProps({
         <BreadcrumbList>
             <template v-for="(item, index) in breadcrumbs" :key="index">
                 <BreadcrumbItem>
-                    <BreadcrumbLink v-if="item.href" :as="Link" :href="item.href">
+                    <BreadcrumbLink v-if="item.href" as="a" :href="item.href">
                         {{ item.title }}
                     </BreadcrumbLink>
+
                     <BreadcrumbPage v-else>
                         {{ item.title }}
                     </BreadcrumbPage>

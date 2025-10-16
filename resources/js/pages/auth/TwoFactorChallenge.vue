@@ -1,130 +1,114 @@
 ﻿<script setup>
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import AuthLayout from '@/layouts/AuthLayout.vue';
-import { store } from '@/routes/two-factor/login';
-import { Form, Head } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 
-const authConfig = {
-    code: {
-        title: 'Two-factor authentication',
-        description: 'Please confirm access to your account by entering the authentication code provided by your authenticator application.',
-        toggleText: 'Use a recovery code'
-    },
-    recovery_code: {
-        title: 'Recovery code authentication',
-        description: 'Please confirm access to your account by entering one of your emergency recovery codes.',
-        toggleText: 'Use an authentication code'
+const showDialog = ref(false);
+const password = ref('');
+const error = ref('');
+const processing = ref(false);
+
+const openDialog = () => {
+    showDialog.value = true;
+    password.value = '';
+    error.value = '';
+};
+
+const closeDialog = () => {
+    showDialog.value = false;
+    password.value = '';
+    error.value = '';
+};
+
+const deleteAccount = async () => {
+    processing.value = true;
+    error.value = '';
+
+    try {
+        const response = await fetch('/user/delete', {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '',
+            },
+            body: JSON.stringify({ password: password.value }),
+        });
+
+        processing.value = false;
+        if (!response.ok) {
+            let data = {};
+            try {
+                data = await response.json();
+            } catch (e) {}
+            error.value = data.message || 'Delete failed';
+        } else {
+            window.location.href = '/';
+        }
+    } catch (err) {
+        processing.value = false;
+        error.value = 'Network error';
     }
 };
-
-const showRecoveryInput = ref(false);
-
-const authConfigContent = computed(() => {
-    return showRecoveryInput.value ? authConfig.recovery_code : authConfig.code;
-});
-
-const toggleRecoveryMode = (clearErrors) => {
-    showRecoveryInput.value = !showRecoveryInput.value;
-    clearErrors();
-    code.value = [];
-};
-
-const code = ref([]);
-const codeValue = computed(() => code.value.join(''));
 </script>
 
 <template>
-    <AuthLayout
-        :title="authConfigContent.title"
-        :description="authConfigContent.description"
-    >
-        <Head title="Two-Factor Authentication" />
+    <div class="space-y-6">
+        <h2>Delete account</h2>
+        <p>Delete your account and all of its resources</p>
+        <div class="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4">
+            <div class="relative space-y-0.5 text-red-600">
+                <p class="font-medium">Warning</p>
+                <p class="text-sm">
+                    Please proceed with caution, this cannot be undone.
+                </p>
+            </div>
+            <button @click="openDialog" class="btn btn-danger">
+                Delete account
+            </button>
 
-        <div class="space-y-6">
-            <template v-if="!showRecoveryInput">
-                <Form
-                    v-bind="store.form()"
-                    class="space-y-4"
-                    reset-on-error
-                    @error="code = []"
-                    #default="{ errors, processing, clearErrors }"
-                >
-                    <input type="hidden" name="code" :value="codeValue" />
-                    <div
-                        class="flex flex-col items-center justify-center space-y-3 text-center"
-                    >
-                        <div class="flex w-full items-center justify-center">
-                            <PinInput
-                                id="otp"
-                                placeholder="○"
-                                v-model="code"
-                                type="number"
-                                otp
-                            >
-                                <PinInputGroup>
-                                    <PinInputSlot
-                                        v-for="(id, index) in 6"
-                                        :key="id"
-                                        :index="index"
-                                        :disabled="processing"
-                                        autofocus
-                                    />
-                                </PinInputGroup>
-                            </PinInput>
-                        </div>
-                        <InputError :message="errors.code" />
-                    </div>
-                    <Button type="submit" class="w-full" :disabled="processing"
-                        >Continue</Button
-                    >
-                    <div class="text-center text-sm text-muted-foreground">
-                        <span>or you can </span>
-                        <button
-                            type="button"
-                            class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
-                            @click="() => toggleRecoveryMode(clearErrors)"
-                        >
-                            {{ authConfigContent.toggleText }}
-                        </button>
-                    </div>
-                </Form>
-            </template>
-
-            <template v-else>
-                <Form
-                    v-bind="store.form()"
-                    class="space-y-4"
-                    reset-on-error
-                    #default="{ errors, processing, clearErrors }"
-                >
-                    <Input
-                        name="recovery_code"
-                        type="text"
-                        placeholder="Enter recovery code"
-                        :autofocus="showRecoveryInput"
-                        required
+            <div v-if="showDialog" class="modal-backdrop">
+                <div class="modal">
+                    <h3>Are you sure you want to delete your account?</h3>
+                    <p>
+                        Once your account is deleted, all resources and data will be permanently deleted.<br>
+                        Enter your password to confirm:
+                    </p>
+                    <input
+                        v-model="password"
+                        type="password"
+                        placeholder="Password"
+                        :disabled="processing"
+                        @keyup.enter="deleteAccount"
                     />
-                    <InputError :message="errors.recovery_code" />
-                    <Button type="submit" class="w-full" :disabled="processing"
-                        >Continue</Button
-                    >
-
-                    <div class="text-center text-sm text-muted-foreground">
-                        <span>or you can </span>
-                        <button
-                            type="button"
-                            class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
-                            @click="() => toggleRecoveryMode(clearErrors)"
-                        >
-                            {{ authConfigContent.toggleText }}
+                    <div v-if="error" class="text-danger">{{ error }}</div>
+                    <div class="modal-actions">
+                        <button @click="closeDialog" class="btn btn-secondary" type="button">
+                            Cancel
+                        </button>
+                        <button @click="deleteAccount" class="btn btn-danger" :disabled="processing" type="button">
+                            Delete account
                         </button>
                     </div>
-                </Form>
-            </template>
+                </div>
+            </div>
         </div>
-    </AuthLayout>
+    </div>
 </template>
 
-
+<style scoped>
+.modal-backdrop {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;
+    z-index: 50;
+}
+.modal {
+    background: #fff; padding: 2em; border-radius: 1em; min-width: 320px; max-width: 90vw;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+.text-danger {
+    color: #d00; margin-top: 0.5em;
+}
+.modal-actions {
+    display: flex;
+    gap: 1em;
+    margin-top: 1em;
+}
+</style>

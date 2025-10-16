@@ -1,19 +1,17 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\UserInfo;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 
 class UserInfoController extends Controller
 {
     public function show(Request $request)
     {
         $userInfo = $request->user()->info;
-        
-        return Inertia::render('UserInfo/Show', [
+
+        return view('user_info.show', [
             'userInfo' => $userInfo
         ]);
     }
@@ -28,9 +26,8 @@ class UserInfoController extends Controller
             'activity_level' => 'required|in:sedentary,light,moderate,active,very_active',
         ]);
 
-       
-       $user = $request->user();
-        
+        $user = $request->user();
+
         if ($user->info) {
             $user->info->update($validated);
         } else {
@@ -40,13 +37,12 @@ class UserInfoController extends Controller
         return redirect()->back()->with('success', 'Информация обновлена успешно!');
     }
 
-public function destroy()
-{
-    $user = auth()->user();
-    if ($user->info) {
-        $user->info->delete();
+    public function destroy()
+    {
+        $user = auth()->user();
+        if ($user->info) {
+            $user->info->delete();
+        }
+        return redirect()->back()->with('success', 'Информация удалена успешно!');
     }
-    return redirect()->back()->with('success', 'Информация удалена успешно!');
-}
-
 }

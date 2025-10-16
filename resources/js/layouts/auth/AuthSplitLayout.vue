@@ -1,13 +1,8 @@
 ﻿<script setup>
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { home } from '@/routes';
-import { Link, usePage } from '@inertiajs/vue3';
 
-const page = usePage();
-const name = page.props.name;
-const quote = page.props.quote;
-
-defineProps({
+const props = defineProps({
     title: {
         type: String,
         default: ''
@@ -15,6 +10,14 @@ defineProps({
     description: {
         type: String,
         default: ''
+    },
+    name: {
+        type: String,
+        default: ''
+    },
+    quote: {
+        type: Object,
+        default: () => ({})
     }
 });
 </script>
@@ -27,18 +30,18 @@ defineProps({
             class="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r"
         >
             <div class="absolute inset-0 bg-zinc-900" />
-            <Link
+            <a
                 :href="home()"
                 class="relative z-20 flex items-center text-lg font-medium"
             >
                 <AppLogoIcon class="mr-2 size-8 fill-current text-white" />
-                {{ name }}
-            </Link>
-            <div v-if="quote" class="relative z-20 mt-auto">
+                {{ props.name }}
+            </a>
+            <div v-if="props.quote && props.quote.message" class="relative z-20 mt-auto">
                 <blockquote class="space-y-2">
-                    <p class="text-lg">&ldquo;{{ quote.message }}&rdquo;</p>
+                    <p class="text-lg">&ldquo;{{ props.quote.message }}&rdquo;</p>
                     <footer class="text-sm text-neutral-300">
-                        {{ quote.author }}
+                        {{ props.quote.author }}
                     </footer>
                 </blockquote>
             </div>
@@ -48,11 +51,11 @@ defineProps({
                 class="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]"
             >
                 <div class="flex flex-col space-y-2 text-center">
-                    <h1 class="text-xl font-medium tracking-tight" v-if="title">
-                        {{ title }}
+                    <h1 class="text-xl font-medium tracking-tight" v-if="props.title">
+                        {{ props.title }}
                     </h1>
-                    <p class="text-sm text-muted-foreground" v-if="description">
-                        {{ description }}
+                    <p class="text-sm text-muted-foreground" v-if="props.description">
+                        {{ props.description }}
                     </p>
                 </div>
                 <slot />
@@ -60,5 +63,3 @@ defineProps({
         </div>
     </div>
 </template>
-
-

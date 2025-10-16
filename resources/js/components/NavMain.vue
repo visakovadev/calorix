@@ -7,7 +7,6 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { urlIsActive, toUrl } from '@/lib/utils';
-import { Link, usePage } from '@inertiajs/vue3';
 
 defineProps({
     items: {
@@ -16,7 +15,7 @@ defineProps({
     }
 });
 
-const page = usePage();
+const currentUrl = window.location.pathname;
 </script>
 
 <template>
@@ -26,17 +25,15 @@ const page = usePage();
             <SidebarMenuItem v-for="item in items" :key="item.title">
                 <SidebarMenuButton
                     as-child
-                    :is-active="urlIsActive(toUrl(item.href), page.url)"
+                    :is-active="urlIsActive(toUrl(item.href), currentUrl)"
                     :tooltip="item.title"
                 >
-                    <Link :href="toUrl(item.href)">
+                    <a :href="toUrl(item.href)">
                         <component :is="item.icon" />
                         <span>{{ item.title }}</span>
-                    </Link>
+                    </a>
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
     </SidebarGroup>
 </template>
-
-

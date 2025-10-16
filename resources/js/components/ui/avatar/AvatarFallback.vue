@@ -6,11 +6,11 @@ import { computed } from 'vue'
 const props = defineProps({
   delayMs: {
     type: Number,
-    default: undefined
+    default: 0
   },
   class: {
     type: String,
-    default: undefined
+    default: ''
   }
 })
 
@@ -24,7 +24,8 @@ const delegatedProps = computed(() => {
   <AvatarFallback
     data-slot="avatar-fallback"
     v-bind="delegatedProps"
-    :class="cn('bg-muted flex size-full items-center justify-center rounded-full', props.class)"
+    :class="cn('bg-muted flex size-full items-center justify-center rounded-full',
+    props.class)"
   >
     <slot />
   </AvatarFallback>

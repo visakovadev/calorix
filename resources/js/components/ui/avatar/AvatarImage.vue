@@ -4,11 +4,11 @@ import { AvatarImage } from 'reka-ui'
 const props = defineProps({
   src: {
     type: String,
-    default: undefined
+    default: ''
   },
   alt: {
     type: String,
-    default: undefined
+    default: 'avatar'
   },
   asChild: {
     type: Boolean,

@@ -1,22 +1,33 @@
 ﻿<script setup>
 import { cn } from '@/lib/utils'
-import { AvatarRoot } from 'reka-ui'
 
 const props = defineProps({
-  class: {
-    type: String,
-    default: undefined
-  }
+    class: {
+        type: String,
+        default: undefined
+    },
+    src: {
+        type: String,
+        default: ''
+    },
+    alt: {
+        type: String,
+        default: 'avatar'
+    }
 })
 </script>
 
 <template>
-  <AvatarRoot
-    data-slot="avatar"
-    :class="cn('relative flex size-8 shrink-0 overflow-hidden rounded-full', props.class)"
+  <span
+      data-slot="avatar"
+      :class="cn('relative flex size-8 shrink-0 overflow-hidden rounded-full', props.class)"
   >
-    <slot />
-  </AvatarRoot>
+    <img
+        v-if="props.src"
+        :src="props.src"
+        :alt="props.alt"
+        class="w-full h-full object-cover"
+    >
+    <slot v-else />
+  </span>
 </template>
-
-

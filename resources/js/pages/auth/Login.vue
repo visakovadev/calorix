@@ -1,5 +1,5 @@
 ﻿<script setup>
-import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
+import { ref } from 'vue';
 import InputError from '@/components/InputError.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
@@ -9,10 +9,9 @@ import { Label } from '@/components/ui/label';
 import AuthBase from '@/layouts/AuthLayout.vue';
 import { register } from '@/routes';
 import { request } from '@/routes/password';
-import { Form, Head } from '@inertiajs/vue3';
 import { LoaderCircle } from 'lucide-vue-next';
 
-defineProps({
+const props = defineProps({
     status: {
         type: String,
         default: ''
@@ -22,6 +21,43 @@ defineProps({
         required: true
     }
 });
+
+const processing = ref(false);
+const errors = ref({});
+const status = ref(props.status);
+const email = ref('');
+const password = ref('');
+const remember = ref(false);
+
+async function handleLogin(event) {
+    event.preventDefault();
+    processing.value = true;
+    errors.value = {};
+
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+            },
+            body: JSON.stringify({
+                email: email.value,
+                password: password.value,
+                remember: remember.value,
+            }),
+        });
+        const data = await response.json();
+        if (response.ok) {
+            window.location.href = '/dashboard';
+        } else {
+            errors.value = data.errors || {};
+        }
+    } catch {
+        errors.value = { email: 'Server error' };
+    }
+    processing.value = false;
+}
 </script>
 
 <template>
@@ -29,8 +65,6 @@ defineProps({
         title="Log in to your account"
         description="Enter your email and password below to log in"
     >
-        <Head title="Log in" />
-
         <div
             v-if="status"
             class="mb-4 text-center text-sm font-medium text-green-600"
@@ -38,12 +72,7 @@ defineProps({
             {{ status }}
         </div>
 
-        <Form
-            v-bind="AuthenticatedSessionController.store.form()"
-            :reset-on-success="['password']"
-            v-slot="{ errors, processing }"
-            class="flex flex-col gap-6"
-        >
+        <form @submit="handleLogin" class="flex flex-col gap-6">
             <div class="grid gap-6">
                 <div class="grid gap-2">
                     <Label for="email">Email address</Label>
@@ -53,9 +82,10 @@ defineProps({
                         name="email"
                         required
                         autofocus
-                        :tabindex="1"
+                        tabindex="1"
                         autocomplete="email"
                         placeholder="email@example.com"
+                        v-model="email"
                     />
                     <InputError :message="errors.email" />
                 </div>
@@ -64,10 +94,10 @@ defineProps({
                     <div class="flex items-center justify-between">
                         <Label for="password">Password</Label>
                         <TextLink
-                            v-if="canResetPassword"
+                            v-if="props.canResetPassword"
                             :href="request()"
                             class="text-sm"
-                            :tabindex="5"
+                            tabindex="5"
                         >
                             Forgot password?
                         </TextLink>
@@ -77,16 +107,17 @@ defineProps({
                         type="password"
                         name="password"
                         required
-                        :tabindex="2"
+                        tabindex="2"
                         autocomplete="current-password"
                         placeholder="Password"
+                        v-model="password"
                     />
                     <InputError :message="errors.password" />
                 </div>
 
                 <div class="flex items-center justify-between">
                     <Label for="remember" class="flex items-center space-x-3">
-                        <Checkbox id="remember" name="remember" :tabindex="3" />
+                        <Checkbox id="remember" name="remember" tabindex="3" v-model="remember" />
                         <span>Remember me</span>
                     </Label>
                 </div>
@@ -94,7 +125,7 @@ defineProps({
                 <Button
                     type="submit"
                     class="mt-4 w-full"
-                    :tabindex="4"
+                    tabindex="4"
                     :disabled="processing"
                     data-test="login-button"
                 >
@@ -108,10 +139,8 @@ defineProps({
 
             <div class="text-center text-sm text-muted-foreground">
                 Don't have an account?
-                <TextLink :href="register()" :tabindex="5">Sign up</TextLink>
+                <TextLink :href="register()" tabindex="5">Sign up</TextLink>
             </div>
-        </Form>
+        </form>
     </AuthBase>
 </template>
-
-

@@ -5,12 +5,10 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
-import { edit } from '@/routes/profile';
-import { logout } from '@/routes';
-import { Link, router } from '@inertiajs/vue3';
+import { edit, logout } from '@/routes/profile';
 import { LogOut, Settings, User } from 'lucide-vue-next';
 
-const { user } = defineProps({
+const user = defineProps({
     user: {
         type: Object,
         required: true
@@ -18,7 +16,16 @@ const { user } = defineProps({
 });
 
 const handleLogout = () => {
-    router.post(logout().url);
+    fetch(logout().url, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json',
+        },
+        credentials: 'same-origin',
+    }).then(() => {
+        window.location.reload();
+    });
 };
 </script>
 
@@ -34,21 +41,21 @@ const handleLogout = () => {
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
         <DropdownMenuItem as-child>
-            <Link :href="edit().url" class="cursor-pointer">
-                <User class="mr-2 h-4 w-4" />
+            <a :href="edit().url" class="cursor-pointer flex items-center gap-2">
+                <User class="h-4 w-4" />
                 <span>Profile</span>
-            </Link>
+            </a>
         </DropdownMenuItem>
         <DropdownMenuItem as-child>
-            <Link :href="edit().url" class="cursor-pointer">
-                <Settings class="mr-2 h-4 w-4" />
+            <a :href="edit().url" class="cursor-pointer flex items-center gap-2">
+                <Settings class="h-4 w-4" />
                 <span>Settings</span>
-            </Link>
+            </a>
         </DropdownMenuItem>
     </DropdownMenuGroup>
     <DropdownMenuSeparator />
-    <DropdownMenuItem @click="handleLogout" class="cursor-pointer">
-        <LogOut class="mr-2 h-4 w-4" />
+    <DropdownMenuItem @click="handleLogout" class="cursor-pointer flex items-center gap-2">
+        <LogOut class="h-4 w-4" />
         <span>Log out</span>
     </DropdownMenuItem>
 </template>

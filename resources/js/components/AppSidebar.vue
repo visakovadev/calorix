@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import { toUrl } from '@/lib/utils';
-import { Link } from '@inertiajs/vue3';
 import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
@@ -45,9 +44,9 @@ const footerNavItems = [
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :href="toUrl(dashboard())">
+                        <a :href="toUrl(dashboard())">
                             <AppLogo />
-                        </Link>
+                        </a>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
@@ -62,5 +61,3 @@ const footerNavItems = [
     </Sidebar>
     <slot />
 </template>
-
-

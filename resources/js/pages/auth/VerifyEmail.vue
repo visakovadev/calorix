@@ -1,18 +1,37 @@
 ﻿<script setup>
-import EmailVerificationNotificationController from '@/actions/App/Http/Controllers/Auth/EmailVerificationNotificationController';
-import TextLink from '@/components/TextLink.vue';
-import { Button } from '@/components/ui/button';
+import { ref } from 'vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
-import { logout } from '@/routes';
-import { Form, Head } from '@inertiajs/vue3';
+import TextLink from '@/components/TextLink.vue';
 import { LoaderCircle } from 'lucide-vue-next';
 
-defineProps({
-    status: {
-        type: String,
-        default: ''
+const status = ref('');
+
+const processing = ref(false);
+
+async function resendVerificationEmail() {
+    processing.value = true;
+    try {
+        const response = await fetch('/email/verification-notification', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+            },
+        });
+        if (response.ok) {
+            status.value = 'verification-link-sent';
+        } else {
+            status.value = '';
+        }
+    } catch  {
+        status.value = '';
     }
-});
+    processing.value = false;
+}
+
+function logout() {
+    window.location.href = '/logout';
+}
 </script>
 
 <template>
@@ -20,8 +39,6 @@ defineProps({
         title="Verify email"
         description="Please verify your email address by clicking on the link we just emailed to you."
     >
-        <Head title="Email verification" />
-
         <div
             v-if="status === 'verification-link-sent'"
             class="mb-4 text-center text-sm font-medium text-green-600"
@@ -30,25 +47,21 @@ defineProps({
             provided during registration.
         </div>
 
-        <Form
-            v-bind="EmailVerificationNotificationController.store.form()"
-            class="space-y-6 text-center"
-            v-slot="{ processing }"
-        >
-            <Button :disabled="processing" variant="secondary">
-                <LoaderCircle v-if="processing" class="h-4 w-4 animate-spin" />
+        <div class="space-y-6 text-center">
+            <button @click="resendVerificationEmail" :disabled="processing" class="btn btn-secondary">
+                <LoaderCircle v-if="processing" class="h-4 w-4 animate-spin inline-block mr-2" />
                 Resend verification email
-            </Button>
+            </button>
 
             <TextLink
-                :href="logout()"
+                :href="'/logout'"
                 as="button"
                 class="mx-auto block text-sm"
+                @click.prevent="logout"
             >
                 Log out
             </TextLink>
-        </Form>
+
+        </div>
     </AuthLayout>
 </template>
-
-

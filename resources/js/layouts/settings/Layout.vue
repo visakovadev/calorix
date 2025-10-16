@@ -7,24 +7,23 @@ import { edit as editAppearance } from '@/routes/appearance';
 import { edit as editPassword } from '@/routes/password';
 import { edit as editProfile } from '@/routes/profile';
 import { show } from '@/routes/two-factor';
-import { Link } from '@inertiajs/vue3';
 
 const sidebarNavItems = [
     {
         title: 'Profile',
-        href: editProfile(),
+        href: toUrl(editProfile()),
     },
     {
         title: 'Password',
-        href: editPassword(),
+        href: toUrl(editPassword()),
     },
     {
         title: 'Two-Factor Auth',
-        href: show(),
+        href: toUrl(show()),
     },
     {
         title: 'Appearance',
-        href: editAppearance(),
+        href: toUrl(editAppearance()),
     },
 ];
 
@@ -43,7 +42,7 @@ const currentPath = typeof window !== 'undefined' ? window.location.pathname : '
                 <nav class="flex flex-col space-y-1 space-x-0">
                     <Button
                         v-for="item in sidebarNavItems"
-                        :key="toUrl(item.href)"
+                        :key="item.href"
                         variant="ghost"
                         :class="[
                             'w-full justify-start',
@@ -51,10 +50,9 @@ const currentPath = typeof window !== 'undefined' ? window.location.pathname : '
                         ]"
                         as-child
                     >
-                        <Link :href="item.href">
-                            <component :is="item.icon" class="h-4 w-4" />
+                        <a :href="item.href">
                             {{ item.title }}
-                        </Link>
+                        </a>
                     </Button>
                 </nav>
             </aside>
@@ -69,5 +67,3 @@ const currentPath = typeof window !== 'undefined' ? window.location.pathname : '
         </div>
     </div>
 </template>
-
-

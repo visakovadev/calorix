@@ -1,8 +1,8 @@
 ﻿<script setup>
+import { onMounted } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { dashboard } from '@/routes';
-import { Head } from '@inertiajs/vue3';
 import PlaceholderPattern from '../components/PlaceholderPattern.vue';
+import { dashboard } from '@/routes';
 
 const breadcrumbs = [
     {
@@ -10,11 +10,13 @@ const breadcrumbs = [
         href: dashboard().url,
     },
 ];
+
+onMounted(() => {
+    document.title = 'Dashboard';
+});
 </script>
 
 <template>
-    <Head title="Dashboard" />
-
     <AppLayout :breadcrumbs="breadcrumbs">
         <div
             class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
@@ -44,5 +46,3 @@ const breadcrumbs = [
         </div>
     </AppLayout>
 </template>
-
-

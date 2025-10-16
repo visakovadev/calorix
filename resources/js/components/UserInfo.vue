@@ -20,7 +20,10 @@ const initials = computed(() => useInitials(props.user.name));
 <template>
     <div class="flex items-center gap-3">
         <Avatar class="size-8">
-            <AvatarImage :src="props.user.profile_photo_url" />
+            <AvatarImage
+                :src="props.user.profile_photo_url || '/default.png'"
+                :alt="props.user.name || 'avatar'"
+            />
             <AvatarFallback>{{ initials }}</AvatarFallback>
         </Avatar>
         <div class="flex flex-col">
