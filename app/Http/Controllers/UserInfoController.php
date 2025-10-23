@@ -24,6 +24,8 @@ class UserInfoController extends Controller
             'weight' => 'required|numeric|min:20|max:500',
             'gender' => 'required|in:male,female',
             'activity_level' => 'required|in:sedentary,light,moderate,active,very_active',
+            'weight_goal' => 'required|in:maintain,lose,gain',
+            'target_weight' => 'nullable|numeric|min:20|max:500',
         ]);
 
         $user = $request->user();
@@ -54,6 +56,8 @@ class UserInfoController extends Controller
             'weight' => 'required|numeric|min:20|max:500',
             'gender' => 'required|in:male,female',
             'activity_level' => 'required|in:sedentary,light,moderate,active,very_active',
+            'weight_goal' => 'required|in:maintain,lose,gain',
+            'target_weight' => 'nullable|numeric|min:20|max:500',
         ]);
 
         $user = $request->user();
@@ -71,7 +75,6 @@ class UserInfoController extends Controller
                 'bmi' => $user->info->bmi,
                 'bmr' => $user->info->bmr,
                 'daily_calories' => $user->info->daily_calories_norm,
-                'daily_water' => $user->info->daily_water_norm,
                 'daily_protein' => $user->info->daily_protein_norm,
                 'daily_fat' => $user->info->daily_fat_norm,
                 'daily_carbs' => $user->info->daily_carbs_norm,

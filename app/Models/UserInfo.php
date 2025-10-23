@@ -13,7 +13,9 @@ class UserInfo extends Model
         'height',
         'weight',
         'gender',
-        'activity_level'
+        'activity_level',
+        'weight_goal',
+        'target_weight',
     ];
 
     protected $casts = [
@@ -26,9 +28,11 @@ class UserInfo extends Model
     ];
 
     const ACTIVITY_MULTIPLIERS = [
-        'sedentary' => 1.3,      // Сидячий образ жизни (меньше 6000 шагов в день)
-        'moderate' => 1.5,       // Средняя активность (3-5 дней в неделю/ 10000 шагов + 2-3 тренировки в неделю)
-        'active' => 1.7,         // Высокая активность (от 10000 шагов в день и тренировки 6-7 дней в неделю)
+        'sedentary' => 1.3,
+        'light' => 1.4,
+        'moderate' => 1.5,
+        'active' => 1.7,
+        'very_active' => 1.9,
     ];
 
     public function user(): BelongsTo
@@ -95,12 +99,18 @@ class UserInfo extends Model
             return 0;
         }
 
-        $activityLevel = $this->activity_level;
-        $multiplier = self::ACTIVITY_MULTIPLIERS[$activityLevel] ?? 1.2;
-
+        $multiplier = self::ACTIVITY_MULTIPLIERS[$this->activity_level] ?? 1.2;
         $tdee = $bmr * $multiplier;
 
-        return (int)round($tdee);
+        // учёт цели веса
+        $adjustment = match ($this->weight_goal) {
+            'lose' => -0.15,
+            'gain' => 0.10,
+            'maintain' => 0.0,
+            default => 0.0,
+        };
+
+        return (int)round($tdee * (1 + $adjustment));
     }
 
     /**
@@ -108,15 +118,15 @@ class UserInfo extends Model
      */
     public function calculateProteinNorm(): float
     {
-        if (!$this->weight || !$this->activity_level) {
+        if (!$this->weight) {
             return 0;
         }
 
-        $proteinPerKg = match ($this->activity_level) {
-            'sedentary' => 1.3,
-            'moderate' => 1.5,
-            'active' => 1.7,
-            default => 1.2
+        $proteinPerKg = match ($this->weight_goal) {
+            'lose' => 2.0,
+            'maintain' => 1.6,
+            'gain' => 1.8,
+            default => 1.6,
         };
 
         return round($this->weight * $proteinPerKg, 2);
@@ -127,14 +137,18 @@ class UserInfo extends Model
      */
     public function calculateFatNorm(): float
     {
-        $calories = $this->calculateDailyCalories();
-        if (!$calories) {
+        if (!$this->weight) {
             return 0;
         }
 
-        // 30% от калорий, 1г жира = 9 ккал
-        $fatCalories = $calories * 0.3;
-        return round($fatCalories / 9, 2);
+        $fatPerKg = match ($this->weight_goal) {
+            'lose' => 0.8,
+            'maintain' => 0.9,
+            'gain' => 1.0,
+            default => 0.9,
+        };
+
+        return round($this->weight * $fatPerKg, 2);
     }
 
     /**
@@ -143,13 +157,18 @@ class UserInfo extends Model
     public function calculateCarbsNorm(): float
     {
         $calories = $this->calculateDailyCalories();
-        if (!$calories) {
+        if (!$calories || !$this->weight) {
             return 0;
         }
 
-        // 40% от калорий, 1г углеводов = 4 ккал
-        $carbsCalories = $calories * 0.4;
-        return round($carbsCalories / 4, 2);
+        // Рассчитываем углеводы как остаток калорий после белков и жиров
+        $proteinGrams = $this->daily_protein_norm ?? $this->calculateProteinNorm();
+        $fatGrams = $this->daily_fat_norm ?? $this->calculateFatNorm();
+
+        $spentCalories = ($proteinGrams * 4) + ($fatGrams * 9);
+        $remainingCalories = max(0, $calories - $spentCalories);
+
+        return round($remainingCalories / 4, 2);
     }
 
     /**
