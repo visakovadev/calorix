@@ -68,8 +68,14 @@
         @if (Route::has('login'))
             @auth
                 <a href="{{ url('/dashboard') }}">Панель управления</a>
+                <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                    @csrf
+                    <button type="submit" style="color: #6366f1; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #6366f1; border-radius: 0.25rem; background: white; cursor: pointer; transition: all 0.2s;">
+                        Выход
+                    </button>
+                </form>
             @else
-                <a href="{{ route('login') }}">Вход</a>
+                <a href="{{ route('login') }}">Панель управления</a>
                 @if (Route::has('register'))
                     <a href="{{ route('register') }}">Регистрация</a>
                 @endif
