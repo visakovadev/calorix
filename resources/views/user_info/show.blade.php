@@ -136,6 +136,26 @@
                 </div>
             </div>
 
+            <!-- Раздел Цели: убран блок "Темп изменения" -->
+            <h3>Цели</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Цель веса</div>
+                    <div class="info-value">
+                        @switch($userInfo->weight_goal)
+                            @case('maintain') Сохранить вес @break
+                            @case('lose') Снизить вес @break
+                            @case('gain') Набрать вес @break
+                            @default —
+                        @endswitch
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Целевой вес</div>
+                    <div class="info-value">{{ $userInfo->target_weight ? $userInfo->target_weight . ' кг' : '—' }}</div>
+                </div>
+            </div>
+
             <h3>Рассчитанные нормы</h3>
             <div class="info-grid">
                 <div class="info-item">
@@ -229,6 +249,23 @@
                             <option value="moderate" {{ ($userInfo->activity_level ?? '') == 'moderate' ? 'selected' : '' }}>Средний (умеренный) уровень (3-5 дней в неделю / 10000 шагов + 2-3 тренировки)</option>
                             <option value="active" {{ ($userInfo->activity_level ?? '') == 'active' ? 'selected' : '' }}>Высокий (активный) уровень (от 10000 шагов в день + тренировки 6-7 дней)</option>
                         </select>
+                    </div>
+                    <div>
+                        <label for="weight_goal">Цель веса:</label>
+                        <select id="weight_goal" name="weight_goal" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 12px;">
+                            <option value="">Выберите цель</option>
+                            <option value="maintain" {{ ($userInfo->weight_goal ?? '') == 'maintain' ? 'selected' : '' }}>Сохранить вес</option>
+                            <option value="lose" {{ ($userInfo->weight_goal ?? '') == 'lose' ? 'selected' : '' }}>Снизить вес</option>
+                            <option value="gain" {{ ($userInfo->weight_goal ?? '') == 'gain' ? 'selected' : '' }}>Набрать вес</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="target_weight">Целевой вес (кг, необязательно):</label>
+                        <input type="number" id="target_weight" name="target_weight" value="{{ $userInfo->target_weight ?? '' }}" min="20" max="500" step="0.1" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 12px;">
+                    </div>
+                    <div>
+                        <label for="goal_rate">Темп изменения (кг/нед., необязательно):</label>
+                        <input type="number" id="goal_rate" name="goal_rate" value="{{ $userInfo->goal_rate ?? '' }}" min="0" max="2" step="0.1" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 12px;">
                     </div>
                 </div>
                 <div style="text-align: center;">
