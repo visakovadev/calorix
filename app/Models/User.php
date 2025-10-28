@@ -62,4 +62,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Meal::class, 'user_id', 'id');
     }
+
+    public function fluidIntakes(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Models\FluidIntake::class, 'user_id', 'id');
+    }
 }
