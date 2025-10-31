@@ -17,6 +17,12 @@
     "tabWidth": 4,
     "overrides": [
         {
+            "files": ["**/*.vue", "**/*.js"],
+            "options": {
+                "tabWidth": 2
+            }
+        },
+        {
             "files": "**/*.yml",
             "options": {
                 "tabWidth": 2

@@ -11,16 +11,24 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import { toUrl } from '@/lib/utils';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { BookOpen, Folder, LayoutGrid, User, Droplets } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const mainNavItems = [
     {
         title: 'Dashboard',
-        href: dashboard(),
+        href: '/dashboard',
         icon: LayoutGrid,
+    },
+    {
+        title: 'User Info',
+        href: '/user-info',
+        icon: User,
+    },
+    {
+        title: 'Fluid Intake',
+        href: '/fluid-intake',
+        icon: Droplets,
     },
 ];
 
@@ -44,9 +52,9 @@ const footerNavItems = [
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <a :href="toUrl(dashboard())">
+                        <router-link to="/dashboard">
                             <AppLogo />
-                        </a>
+                        </router-link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>

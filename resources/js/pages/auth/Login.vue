@@ -1,30 +1,22 @@
 ﻿<script setup>
 import { ref } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import { useAuthStore } from '@/stores/auth';
 import InputError from '@/components/InputError.vue';
-import TextLink from '@/components/TextLink.vue';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthBase from '@/layouts/AuthLayout.vue';
-import { register } from '@/routes';
-import { request } from '@/routes/password';
 import { LoaderCircle } from 'lucide-vue-next';
 
-const props = defineProps({
-    status: {
-        type: String,
-        default: ''
-    },
-    canResetPassword: {
-        type: Boolean,
-        required: true
-    }
-});
+const router = useRouter();
+const route = useRoute();
+const authStore = useAuthStore();
 
 const processing = ref(false);
 const errors = ref({});
-const status = ref(props.status);
+const status = ref(route.query.status || '');
 const email = ref('');
 const password = ref('');
 const remember = ref(false);
@@ -35,28 +27,23 @@ async function handleLogin(event) {
     errors.value = {};
 
     try {
-        const response = await fetch('/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
-            },
-            body: JSON.stringify({
-                email: email.value,
-                password: password.value,
-                remember: remember.value,
-            }),
+        await authStore.login({
+            email: email.value,
+            password: password.value,
+            remember: remember.value,
         });
-        const data = await response.json();
-        if (response.ok) {
-            window.location.href = '/dashboard';
+
+
+        router.push({ name: 'dashboard' });
+    } catch (error) {
+        if (error.response?.status === 422) {
+            errors.value = error.response.data.errors || {};
         } else {
-            errors.value = data.errors || {};
+            errors.value = { email: ['Server error occurred'] };
         }
-    } catch {
-        errors.value = { email: 'Server error' };
+    } finally {
+        processing.value = false;
     }
-    processing.value = false;
 }
 </script>
 
@@ -93,14 +80,13 @@ async function handleLogin(event) {
                 <div class="grid gap-2">
                     <div class="flex items-center justify-between">
                         <Label for="password">Password</Label>
-                        <TextLink
-                            v-if="props.canResetPassword"
-                            :href="request()"
-                            class="text-sm"
+                        <router-link
+                            to="/forgot-password"
+                            class="text-sm text-primary hover:underline"
                             tabindex="5"
                         >
                             Forgot password?
-                        </TextLink>
+                        </router-link>
                     </div>
                     <Input
                         id="password"
@@ -139,7 +125,7 @@ async function handleLogin(event) {
 
             <div class="text-center text-sm text-muted-foreground">
                 Don't have an account?
-                <TextLink :href="register()" tabindex="5">Sign up</TextLink>
+                <router-link to="/register" class="text-primary hover:underline" tabindex="5">Sign up</router-link>
             </div>
         </form>
     </AuthBase>

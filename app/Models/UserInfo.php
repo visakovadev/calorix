@@ -40,9 +40,7 @@ class UserInfo extends Model
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
-    /**
-     * Автоматически пересчитывает все нормы при сохранении
-     */
+   
     protected static function booted()
     {
         static::saving(function ($userInfo) {
@@ -70,16 +68,13 @@ class UserInfo extends Model
         return round($this->weight / ($heightInMeters * $heightInMeters), 2);
     }
 
-    /**
-     * Рассчитывает базальный уровень метаболизма
-     */
     public function calculateBMR(): float
     {
         if (!$this->weight || !$this->height || !$this->age || !$this->gender) {
             return 0;
         }
 
-        // Формула Миффлина–Сан Жеора
+    
         if ($this->gender === 'male') {
             $bmr = (10 * $this->weight) + (6.25 * $this->height) - (5 * $this->age) + 5;
         } else {
@@ -89,9 +84,6 @@ class UserInfo extends Model
         return round($bmr, 2);
     }
 
-    /**
-     * Рассчитывает общий расход энергии
-     */
     public function calculateDailyCalories(): int
     {
         $bmr = $this->calculateBMR();
@@ -102,8 +94,7 @@ class UserInfo extends Model
         $multiplier = self::ACTIVITY_MULTIPLIERS[$this->activity_level] ?? 1.2;
         $tdee = $bmr * $multiplier;
 
-        // учёт цели веса
-        $adjustment = match ($this->weight_goal) {
+             $adjustment = match ($this->weight_goal) {
             'lose' => -0.15,
             'gain' => 0.10,
             'maintain' => 0.0,
@@ -113,9 +104,7 @@ class UserInfo extends Model
         return (int)round($tdee * (1 + $adjustment));
     }
 
-    /**
-     * Рассчитывает дневную норму белков (1.2-2.2г на кг веса в зависимости от активности)
-     */
+  
     public function calculateProteinNorm(): float
     {
         if (!$this->weight) {
@@ -132,9 +121,7 @@ class UserInfo extends Model
         return round($this->weight * $proteinPerKg, 2);
     }
 
-    /**
-     * Рассчитывает дневную норму жиров (30% от общих калорий)
-     */
+
     public function calculateFatNorm(): float
     {
         if (!$this->weight) {
@@ -151,9 +138,7 @@ class UserInfo extends Model
         return round($this->weight * $fatPerKg, 2);
     }
 
-    /**
-     * Рассчитывает дневную норму углеводов (40-45% от общих калорий)
-     */
+    
     public function calculateCarbsNorm(): float
     {
         $calories = $this->calculateDailyCalories();
@@ -161,7 +146,7 @@ class UserInfo extends Model
             return 0;
         }
 
-        // Рассчитываем углеводы как остаток калорий после белков и жиров
+      
         $proteinGrams = $this->daily_protein_norm ?? $this->calculateProteinNorm();
         $fatGrams = $this->daily_fat_norm ?? $this->calculateFatNorm();
 
@@ -170,6 +155,7 @@ class UserInfo extends Model
 
         return round($remainingCalories / 4, 2);
     }
+
 
     /**
      * Получает текстовое описание уровня активности
@@ -209,10 +195,10 @@ class UserInfo extends Model
 
         return match (true) {
             $bmi < 18.5 => 'text-blue-600',
-            $bmi < 25 => 'text-green-600',
-            $bmi < 30 => 'text-yellow-600',
-            $bmi >= 30 => 'text-red-600',
-            default => 'text-gray-600'
+            $bmi < 25   => 'text-green-600',
+            $bmi < 30   => 'text-yellow-600',
+            $bmi >= 30  => 'text-red-600',
+            default     => 'text-gray-600',
         };
     }
 }

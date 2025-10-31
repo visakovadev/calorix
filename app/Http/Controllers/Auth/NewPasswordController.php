@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
@@ -13,9 +14,7 @@ use Illuminate\Validation\ValidationException;
 
 class NewPasswordController extends Controller
 {
-    /**
-     * Show the password reset page.
-     */
+   
     public function create(Request $request)
     {
         return view('auth.reset-password', [
@@ -24,10 +23,7 @@ class NewPasswordController extends Controller
         ]);
     }
 
-    /**
-     * Handle an incoming new password request.
-     */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): Response|RedirectResponse
     {
         $request->validate([
             'token' => 'required',
@@ -46,6 +42,19 @@ class NewPasswordController extends Controller
                 event(new PasswordReset($user));
             }
         );
+
+        if ($request->expectsJson()) {
+            if ($status == Password::PASSWORD_RESET) {
+                return response()->json([
+                    'status' => __($status),
+                    'ok' => true,
+                ]);
+            }
+
+            return response()->json([
+                'errors' => ['email' => [__($status)]],
+            ], 422);
+        }
 
         if ($status == Password::PASSWORD_RESET) {
             return to_route('login')->with('status', __($status));

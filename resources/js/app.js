@@ -2,11 +2,14 @@ import '../css/app.css';
 
 import { createApp } from 'vue';
 import App from './App.vue';
+import router from './router';
 import { initializeTheme } from './composables/useAppearance';
+import './lib/axios';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Calorix';
+const app = createApp(App);
 
-createApp(App, { appName }).mount('#app');
+app.use(router);
 
+app.mount('#app');
 
 initializeTheme();

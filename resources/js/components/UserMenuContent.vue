@@ -1,31 +1,32 @@
 <script setup>
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/auth';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
-import { edit, logout } from '@/routes/profile';
 import { LogOut, Settings, User } from 'lucide-vue-next';
 
-const user = defineProps({
-    user: {
-        type: Object,
-        required: true
-    }
+defineProps({
+  user: {
+    type: Object,
+    required: true
+  }
 });
 
-const handleLogout = () => {
-    fetch(logout().url, {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-            'Content-Type': 'application/json',
-        },
-        credentials: 'same-origin',
-    }).then(() => {
-        window.location.reload();
-    });
+
+const router = useRouter();
+const authStore = useAuthStore();
+
+const handleLogout = async () => {
+    try {
+        await authStore.logout();
+        router.push({ name: 'welcome' });
+    } catch (error) {
+        console.error('Logout failed:', error);
+    }
 };
 </script>
 
@@ -41,16 +42,16 @@ const handleLogout = () => {
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
         <DropdownMenuItem as-child>
-            <a :href="edit().url" class="cursor-pointer flex items-center gap-2">
+            <router-link to="/profile" class="cursor-pointer flex items-center gap-2">
                 <User class="h-4 w-4" />
                 <span>Profile</span>
-            </a>
+            </router-link>
         </DropdownMenuItem>
         <DropdownMenuItem as-child>
-            <a :href="edit().url" class="cursor-pointer flex items-center gap-2">
+            <router-link to="/settings/profile" class="cursor-pointer flex items-center gap-2">
                 <Settings class="h-4 w-4" />
                 <span>Settings</span>
-            </a>
+            </router-link>
         </DropdownMenuItem>
     </DropdownMenuGroup>
     <DropdownMenuSeparator />

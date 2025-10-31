@@ -6,9 +6,13 @@ use App\Http\Controllers\DishController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Публичные API маршруты (без аутентификации)
 Route::prefix('v1')->group(function () {
-    // Получение списка публичных блюд
+    
+    Route::post('/register', [RegisteredUserController::class, 'store']);
+    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store']);
+    Route::post('/reset-password', [NewPasswordController::class, 'store']);
+    
     Route::get('/dishes/public', function () {
         return response()->json([
             'dishes' => \App\Models\Dish::whereNull('created_user_id')->get()
@@ -17,6 +21,8 @@ Route::prefix('v1')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->prefix('v1')->group(function () {
+    // Выход из системы
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy']);
 
     Route::get('/user', function (Request $request) {
         return response()->json([

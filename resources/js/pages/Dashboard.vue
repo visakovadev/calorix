@@ -1,18 +1,20 @@
 ﻿<script setup>
 import { onMounted } from 'vue';
+// import { useAuthStore } from '@/stores/auth';
 import AppLayout from '@/layouts/AppLayout.vue';
 import PlaceholderPattern from '../components/PlaceholderPattern.vue';
-import { dashboard } from '@/routes';
+
+// const authStore = useAuthStore();
 
 const breadcrumbs = [
     {
         title: 'Dashboard',
-        href: dashboard().url,
+        href: '/dashboard',
     },
 ];
 
 onMounted(() => {
-    document.title = 'Dashboard';
+    document.title = 'Dashboard - Calorix';
 });
 </script>
 

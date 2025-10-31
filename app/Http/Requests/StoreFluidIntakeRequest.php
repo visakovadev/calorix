@@ -23,7 +23,7 @@ class StoreFluidIntakeRequest extends FormRequest
     {
         return [
             'amount_ml' => 'required|integer|min:50|max:3000',
-            'type' => 'required|in:water,tea,coffee,juice,other',
+            'type' => ['required', \Illuminate\Validation\Rule::in(\App\Models\Enum\FluidType::values())],
             'logged_at' => 'nullable|date',
         ];
     }

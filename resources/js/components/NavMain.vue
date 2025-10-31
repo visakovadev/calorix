@@ -1,4 +1,5 @@
 ﻿<script setup>
+import { useRoute } from 'vue-router';
 import {
     SidebarGroup,
     SidebarGroupLabel,
@@ -6,7 +7,6 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { urlIsActive, toUrl } from '@/lib/utils';
 
 defineProps({
     items: {
@@ -15,7 +15,11 @@ defineProps({
     }
 });
 
-const currentUrl = window.location.pathname;
+const route = useRoute();
+
+function isActive(itemPath) {
+    return route.path === itemPath || route.path.startsWith(itemPath + '/');
+}
 </script>
 
 <template>
@@ -25,13 +29,13 @@ const currentUrl = window.location.pathname;
             <SidebarMenuItem v-for="item in items" :key="item.title">
                 <SidebarMenuButton
                     as-child
-                    :is-active="urlIsActive(toUrl(item.href), currentUrl)"
+                    :is-active="isActive(item.href)"
                     :tooltip="item.title"
                 >
-                    <a :href="toUrl(item.href)">
+                    <router-link :to="item.href">
                         <component :is="item.icon" />
                         <span>{{ item.title }}</span>
-                    </a>
+                    </router-link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>

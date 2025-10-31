@@ -1,18 +1,24 @@
-<script lang="js">
-import { defineComponent } from 'vue';
+<script setup>
+import { onMounted } from 'vue';
+import { useAuthStore } from './stores/auth';
 
-export default defineComponent({
-    name: 'App',
+const authStore = useAuthStore();
+
+onMounted(async () => {
+    if (!authStore.initialized) {
+        await authStore.initializeAuth();
+    }
 });
 </script>
 
 <template>
-    <div>
-        Hello from App.vue!
+    <div id="app">
+        <router-view />
     </div>
 </template>
 
-
 <style scoped>
-
+#app {
+    min-height: 100vh;
+}
 </style>

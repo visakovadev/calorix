@@ -1,98 +1,60 @@
 ﻿<script setup>
-import { ref } from 'vue';
+import { useAuthStore } from '@/stores/auth';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    useSidebar,
+} from '@/components/ui/sidebar';
+import UserMenuContent from '@/components/UserMenuContent.vue';
+import { getInitials } from '@/composables/useInitials';
+import {  ChevronsUpDown } from 'lucide-vue-next';
 
-const showDialog = ref(false);
-const password = ref('');
-const error = ref('');
-const processing = ref(false);
-
-function deleteAccount() {
-    processing.value = true;
-    error.value = '';
-
-    fetch('/user/delete', {
-        method: 'DELETE',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-        },
-        body: JSON.stringify({ password: password.value }),
-    })
-        .then(async res => {
-            processing.value = false;
-            if (!res.ok) {
-                const data = await res.json().catch(() => ({}));
-                error.value = data.message || 'Delete failed';
-            } else {
-                window.location.href = '/';
-            }
-        })
-        .catch(() => {
-            processing.value = false;
-            error.value = 'Network error';
-        });
-}
+const authStore = useAuthStore();
+const { isMobile } = useSidebar();
 </script>
 
 <template>
-    <div class="space-y-6">
-        <h2>Delete account</h2>
-        <p>Delete your account and all of its resources</p>
-        <div class="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4">
-            <div class="relative space-y-0.5 text-red-600">
-                <p class="font-medium">Warning</p>
-                <p class="text-sm">
-                    Please proceed with caution, this cannot be undone.
-                </p>
-            </div>
-            <button @click="showDialog = true" class="btn btn-danger">
-                Delete account
-            </button>
-
-            <div v-if="showDialog" class="modal-backdrop">
-                <div class="modal">
-                    <h3>Are you sure you want to delete your account?</h3>
-                    <p>
-                        Once your account is deleted, all resources and data will be permanently deleted.<br>
-                        Enter your password to confirm:
-                    </p>
-                    <input
-                        v-model="password"
-                        type="password"
-                        placeholder="Password"
-                        :disabled="processing"
-                        @keyup.enter="deleteAccount"
-                    />
-                    <div v-if="error" class="text-danger">{{ error }}</div>
-                    <div class="modal-actions">
-                        <button @click="showDialog = false" class="btn btn-secondary">
-                            Cancel
-                        </button>
-                        <button @click="deleteAccount" class="btn btn-danger" :disabled="processing">
-                            Delete account
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <SidebarMenu>
+        <SidebarMenuItem>
+            <DropdownMenu>
+                <DropdownMenuTrigger as-child>
+                    <SidebarMenuButton
+                        size="lg"
+                        class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                    >
+                        <Avatar class="h-8 w-8 rounded-lg">
+                            <AvatarImage
+                                v-if="authStore.user?.avatar"
+                                :src="authStore.user.avatar"
+                                :alt="authStore.user?.name"
+                            />
+                            <AvatarFallback class="rounded-lg">
+                                {{ getInitials(authStore.user?.name || 'User') }}
+                            </AvatarFallback>
+                        </Avatar>
+                        <div class="grid flex-1 text-left text-sm leading-tight">
+                            <span class="truncate font-semibold">{{ authStore.user?.name || 'User' }}</span>
+                            <span class="truncate text-xs">{{ authStore.user?.email || 'user@example.com' }}</span>
+                        </div>
+                        <ChevronsUpDown class="ml-auto size-4" />
+                    </SidebarMenuButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                    class="w-[--reka-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                    :side="isMobile ? 'bottom' : 'right'"
+                    align="end"
+                    :side-offset="4"
+                >
+                    <UserMenuContent :user="authStore.user || { name: 'User', email: 'user@example.com' }" />
+                </DropdownMenuContent>
+            </DropdownMenu>
+        </SidebarMenuItem>
+    </SidebarMenu>
 </template>
-
-<style scoped>
-.modal-backdrop {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;
-}
-.modal {
-    background: #fff; padding: 2em; border-radius: 1em; min-width: 320px; max-width: 90vw;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-}
-.text-danger {
-    color: #d00; margin-top: 0.5em;
-}
-.modal-actions {
-    display: flex;
-    gap: 1em;
-    margin-top: 1em;
-}
-</style>
