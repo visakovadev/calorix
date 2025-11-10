@@ -1,4 +1,4 @@
-import { qrCode, recoveryCodes, secretKey } from '@/routes/two-factor';
+import { qrCode, recoveryCodes, secretKey } from '@/routes/two-factor/index.js';
 import { computed, ref } from 'vue';
 
 const fetchJson = async (url) => {
@@ -18,7 +18,7 @@ const manualSetupKey = ref(null);
 const qrCodeSvg = ref(null);
 const recoveryCodesList = ref([]);
 
-const hasSetupData = computed(() => 
+const hasSetupData = computed(() =>
     qrCodeSvg.value !== null && manualSetupKey.value !== null
 );
 
